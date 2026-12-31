@@ -1,6 +1,6 @@
 ---
 title: "Network-as-Code for Cisco ISE: YAML in, Policy Out with OpenTofu"
-layout: single
+featureimage: /assets/images/2026-12-10-NaC-ISE-ERS.png
 tags:
   - ise
   - network-as-code
@@ -9,14 +9,8 @@ tags:
   - yaml
   - sda
   - trustsec
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: What if your entire Cisco ISE policy — identity groups, users, authorization profiles, SGTs and policy rules — lived in a handful of YAML files and was pushed to ISE with one command?
 categories: posts
-sitemap: true
-keywords: ise, network-as-code, opentofu, terraform, yaml, trustsec, sgt, nac-ise, netascode
 ---
 
 What if your entire Cisco ISE policy — identity groups, users, authorization profiles, SGTs and policy rules — lived in a handful of YAML files, and you could push it to ISE with one command?
@@ -65,7 +59,7 @@ The workflow is the same as any infrastructure-as-code project:
 ### Code break down (main.tf)
 This is the entire "program". Everything else is data.
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 terraform {
   required_providers {
     ise = {
@@ -83,7 +77,7 @@ module "ise" {
   version          = "1.1.0"
   yaml_directories = ["data/"]
 }
-{% endhighlight %}
+```
 **Line-by-line explanation:**
 
 Line 2 **required_providers / ise** — pins the CiscoDevNet ISE provider to the `0.5.x` series so a provider update doesn't surprise you in the middle of a change window. This is what I used, but you can adjust the version as needed for your environment.
@@ -186,7 +180,7 @@ This file defines the **building blocks of identity**:
 
 [![](/assets/images/2026-12-10-yaml-identity-groups.png)](/assets/images/2026-12-10-yaml-identity-groups.png)
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 ise:
   identity_management:
     endpoint_identity_groups:
@@ -202,7 +196,7 @@ ise:
       - name: Student
         description: AutoPOD SDA Student Group
         parent_group: NAC Group:NAC:IdentityGroups:User Identity Groups
-{% endhighlight %}
+```
   
 **endpoint_identity_groups** — groups of *devices* (matched by MAC address, e.g. through MAB). **PCI_Servers** will be used later to match PCI servers authenticating by MAC.
 
@@ -220,7 +214,7 @@ Also worth noting: the **Guest** group is defined but no user is in it and no ru
 
 Then the internal users:
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
     internal_users:
       - name: fiona
         description: AutoPOD Faculty User
@@ -230,7 +224,7 @@ Then the internal users:
         user_identity_groups:
           - Faculty
         password_id_store: Internal Users
-{% endhighlight %}
+```
 
 Compare the screenshot with the VS Code YAML extension highlighting the internal users section, with all the possible elements expanded.
 
@@ -242,7 +236,7 @@ Compare the screenshot with the VS Code YAML extension highlighting the internal
 
 The smallest file, but it's the target of several references.
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 ise:
   trust_sec:
     matrix_mode: SINGLE_MATRIX
@@ -255,7 +249,7 @@ ise:
         description: CX AutoPOD SGT
         propagate_to_apic: false
         value: 17
-{% endhighlight %}
+```
 
 [![](/assets/images/2026-12-10-yaml-trustsec.png)](/assets/images/2026-12-10-yaml-trustsec.png)
 
@@ -267,7 +261,7 @@ This is the largest file, and the one that ties everything together. It has two 
 
 #### Part A: Authorization profiles
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 ise:
   network_access:
     policy_elements:
@@ -285,7 +279,7 @@ ise:
           advanced_attributes:
             - name: Airespace:Airespace-Interface-Name
               value: EntWireless
-{% endhighlight %}
+```
 
 [![](/assets/images/2026-12-10-ise-authz-profiles.png)](/assets/images/2026-12-10-ise-authz-profiles.png)
 
@@ -312,7 +306,7 @@ Below is a screenshot of the VS code hover view of the authorization profile wit
 
 #### Part B: the policy set and authorization rules
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
     policy_sets:
       - name: Default
         description: Default policy set
@@ -338,7 +332,7 @@ Below is a screenshot of the VS code hover view of the authorization profile wit
                   attribute_name: Name
                   operator: equals
                   attribute_value: User Identity Groups:Student
-{% endhighlight %}
+```
 
 [![](/assets/images/2026-12-10-yaml-authz-rule.png)](/assets/images/2026-12-10-yaml-authz-rule.png)
 
@@ -367,7 +361,7 @@ Taking each key in turn:
 ### Code Break down (system.nac.yaml)
 This defines a backup/export **repository** in ISE (Administration → System → Maintenance → Repository). Nothing references it — it's a standalone object.
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 ise:
   system:
     repositories:
@@ -377,7 +371,7 @@ ise:
         server_name: 10.66.54.23
         user_name: dna-11
         password: Cisco!123
-{% endhighlight %}
+```
 
 [![](/assets/images/2026-12-10-ise-system.png)](/assets/images/2026-12-10-ise-system.png)
 

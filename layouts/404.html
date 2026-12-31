@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <section class="flex grow flex-col items-center justify-center py-24 text-center">
+    <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">Page Not Found</h1>
+    <p class="mt-8 text-xl text-neutral-600 dark:text-neutral-300">
+      Hmmm.... not sure where you are headed but the page you were trying to view does not exist.
+    </p>
+    <div class="mt-10">
+      {{ partial "cta-button.html" (dict "url" site.Home.RelPermalink "label" (i18n "error.404_home")) }}
+    </div>
+  </section>
+{{ end }}

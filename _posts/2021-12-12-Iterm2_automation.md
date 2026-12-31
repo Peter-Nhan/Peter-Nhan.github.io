@@ -1,6 +1,6 @@
 ---
 title: "Automate connecting to devices via Iterm2"
-layout: single
+featureimage: /assets/images/2021-12-12_Iterm_menu.png
 tags:
   - Python
   - iterm2
@@ -11,15 +11,8 @@ tags:
   - automate
   - lab
   - session
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: We will dockerise the Python Flask Webhook Receiver, and look at the different requirements when thinking about building the container for your app.
 categories: posts
-sitemap: true
-published: true
-pkeywords: Python, Automation, iterm2, scripting, console, ssh, telnet, lab, session
 ---
 If you are like me and love to use Iterm2 but hate repeatedly spinning multiple session in individual tabs and setting the badge for each every time manually.
 And you do not want to setup profile for each session. 
@@ -29,7 +22,7 @@ Here is an animated gif to demonstrate what I mean.
 
 [![](/assets/images/2021-12-12_Iterm2_automate.gif)](/assets/images/2021-12-12_Iterm2_automate.gif)
 
-To follow along, the files are available here. [Github](https://github.com/Peter-Nhan/Iterm2_Automate_sessions){: .btn .btn--primary}
+To follow along, the files are available here. {{< button href="https://github.com/Peter-Nhan/Iterm2_Automate_sessions" target="_blank" >}}Github{{< /button >}}
 
 We will be paying close attention to the following files:
 - mylab.py - main script that Iterm2 uses that reads the below csv file.
@@ -52,7 +45,7 @@ You can customise the csv filename by changing line 16 in *my_lab.py*.
 - Line 31 - reads in the first part of the csv file line - 'name' and use that value to set the badge text
 - Line 34 - reads in the command from the second part of the csv file line - 'command' and use it to execute in Iterm2
 
-{% highlight python linenos %}
+```python {linenos=table}
 #!/usr/bin/env python3
 # Tutorial for scripting in Iterm2 https://iterm2.com/python-api/tutorial/index.html
 import csv
@@ -93,12 +86,12 @@ async def main(connection):
 
 iterm2.run_until_complete(main)
 
-{% endhighlight %}
+```
 
 Each line of the contains two parts:
 For example line 2 - Badge text name = C9500-16X-A-1 and Iterm2 will execute "telnet 192.168.1.1 2047" to connect to the device.
 
-{% highlight csv linenos %}
+```csv {linenos=table}
 name,command
 C9500-16X-A-1,telnet 192.168.1.1 2047
 C9500-16X-A-2,telnet 192.168.1.1 2046
@@ -111,7 +104,7 @@ ISR4431-K9-2,telnet 192.168.1.1 2045
 ASR1001-HX-1,telnet 192.168.1.1 2040
 WLC C9800-1,ssh admin@192.168.1.2
 WLC C9800-2,telnet 192.168.1.3
-{% endhighlight %}
+```
 
 ***
 ### Iterm2 Dependency - Python Runtime

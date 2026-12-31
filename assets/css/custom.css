@@ -1,0 +1,10 @@
+.main-menu .logo {
+  max-height: 2.75rem;
+  width: auto;
+}
+
+/* Keep buttons in one piece instead of splitting across lines */
+.prose a[role="button"] {
+  display: inline-block;
+  margin: 0.25rem 0;
+}

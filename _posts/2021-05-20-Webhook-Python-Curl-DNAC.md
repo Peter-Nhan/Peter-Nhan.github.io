@@ -1,31 +1,24 @@
 ---
 title: "Python Flask Webhook Receiver"
-layout: single
+featureimage: /assets/images/2021-05-20_Curl_test_webhook.png
 tags:
   - DNAC
   - Python
   - Flask
   - Curl
   - Webhook
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: Exploring the power of Python Flask, we will use Python Flask to act as a Webhook Receive and we will test firing webhooks notification at it via curl, python code and Cisco DNAC. Source Code available on Github.
 categories: posts
-sitemap: true
-pkeywords: Python, Automation, Cisco, Devnet, Devops, Flask, DNAC, webhook
 ---
 Exploring the power of Python Flask. We will use Flask to act as a Webhook Receive and we will test firing webhooks notification at it via curl, python code and Cisco DNAC. 
 Webhooks (Reverse API) is a way to send notification from one application to another application. 
 
 Python Flask has been configured to support HTTPS and user authentication.
 
-Before we begin, some details about the Webhook Flask receiver. I modified the original source [GitHub - cisco-en-programmability](https://github.com/cisco-en-programmability/dnacenter_webhook_receiver){: .btn .btn--primary} and fork the changes here. [GitHub - Flask webhook receiver](https://github.com/Peter-Nhan/Flask_webhook_receiver){: .btn .btn--primary} <br>I enabled authentication and allow it to be reachable from the external IP address of an Ubuntu VM (Ubuntu 20.04.2 LTS)
+Before we begin, some details about the Webhook Flask receiver. I modified the original source {{< button href="https://github.com/cisco-en-programmability/dnacenter_webhook_receiver" target="_blank" >}}GitHub - cisco-en-programmability{{< /button >}} and fork the changes here. {{< button href="https://github.com/Peter-Nhan/Flask_webhook_receiver" target="_blank" >}}GitHub - Flask webhook receiver{{< /button >}} <br>I enabled authentication and allow it to be reachable from the external IP address of an Ubuntu VM (Ubuntu 20.04.2 LTS)
 
-{: .notice--info} 
-<i class="fa fa-exclamation-triangle fa-2x" style="color:yellow"></i> <b>Important:</b><br>
-If you are playing along - remember to 'pip3 install requirements.txt'. This will install the required libraries used by the python script.
+> [!IMPORTANT]
+> If you are playing along - remember to 'pip3 install requirements.txt'. This will install the required libraries used by the python script.
 
 ***
 ### Code break down
@@ -35,7 +28,7 @@ Python file *flask_rx.py* imports the value of the username and password from *c
 
 You can customise the filename that is used to save all the received webhook notification, by changing the variable 'save_webhook_output_file' in *flask_rx.py*.
 
-{% highlight python linenos %}
+```python {linenos=table}
 from config import WEBHOOK_USERNAME, WEBHOOK_PASSWORD
 save_webhook_output_file = "all_webhooks_detailed.json"
 
@@ -48,13 +41,13 @@ app.config['BASIC_AUTH_PASSWORD'] = WEBHOOK_PASSWORD
 app.config['BASIC_AUTH_FORCE'] = True
 
 basic_auth = BasicAuth(app)
-{% endhighlight %}
+```
 A number of flask route has been created - "/" and "/webhook". This determines how the flask web service should treat the incoming request.
 * "/" is used to test if the web service is running.
 * "/webhook" is used to post the webhook notification - so the full URL would be https://x.x.x.x/webhook 
 . Once the webhook notification is received by flask, we use json.dumps to print it to the screen and as well as dump it to the file.
 
-{% highlight python linenos %}
+```python {linenos=table}
 @app.route('/')  # create a route for / - just to test server is up.
 @basic_auth.required
 def index():
@@ -84,14 +77,14 @@ def webhook():
         return 'Webhook notification received', 202
     else:
         return 'POST Method not supported', 405
-{% endhighlight %}
+```
 
 We use the app.run to specified the port 5443, HTTPS and to bind Flask to all IP addresses on the Ubuntu VM.
-{% highlight python linenos %}
+```python {linenos=table}
 if __name__ == '__main__':
     # HTTPS enable - toggle on eby un-commenting
     app.run(ssl_context='adhoc', host='0.0.0.0', port=5443, debug=True)
-{% endhighlight %}
+```
 
 ### Test methodology
 We will use three different method to test the Python Flask Webhook receiver 
@@ -104,17 +97,16 @@ We will use three different method to test the Python Flask Webhook receiver
 
 [![](/assets/images/2021-05-20_DNAC_Webhook.png)](/assets/images/2021-05-20_DNAC_Webhook.png)
 
-{: .notice--info}
-<i class="fa fa-exclamation-triangle fa-2x fa-fw" style="color:yellow"></i> <b>Important:</b><br>
-Modify *config.py* to change the IP address in WEBHOOK_URL and TCP port to match your environment. Specify the IP address of the device running the Flask Python code. <br><br>
-WEBHOOK_URL is only used by python code *test_webhook.py* to emulate the notification transmitter. <br><br>
-Both *test_webhook.py* and *flask_rx.py* will use the WEBHOOK_USERNAME and WEBHOOK_PASSWORD values from *config.py*.
+> [!IMPORTANT]
+> Modify *config.py* to change the IP address in WEBHOOK_URL and TCP port to match your environment. Specify the IP address of the device running the Flask Python code. <br><br>
+> WEBHOOK_URL is only used by python code *test_webhook.py* to emulate the notification transmitter. <br><br>
+> Both *test_webhook.py* and *flask_rx.py* will use the WEBHOOK_USERNAME and WEBHOOK_PASSWORD values from *config.py*.
 
-{% highlight python linenos %}
+```python {linenos=table}
 WEBHOOK_URL = 'https://172.16.1.16:5443/webhook'  # test with Flask receiver 
 WEBHOOK_USERNAME = 'username'
 WEBHOOK_PASSWORD = 'password'
-{% endhighlight %}
+```
 ***
 
 After starting 
@@ -238,9 +230,8 @@ Add the credential of the webhook.
 
 [![](/assets/images/2021-05-20_webhook.jpg)](/assets/images/2021-05-20_webhook.jpg)
 
-{: .notice--info}
-<i class="fa fa-exclamation-triangle fa-2x fa-fw" style="color:yellow"></i> <b>Important:</b><br>
-Note the Authorization headers is a Base64 encoding of username:password. If you need help with the Base64 encoding - I have included *userpass_base64.py* to help.
+> [!IMPORTANT]
+> Note the Authorization headers is a Base64 encoding of username:password. If you need help with the Base64 encoding - I have included *userpass_base64.py* to help.
 
 ```shell
 [pnhan@PNHAN-M-1466 ~/Documents/Python/webhook]$ python3 userpass_base64.py
