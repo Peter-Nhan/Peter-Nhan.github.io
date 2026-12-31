@@ -4,7 +4,7 @@
     light: { link: "37, 99, 235", hub: "8, 145, 178", packet: "234, 88, 12", strength: 0.62 },
     dark: { link: "96, 165, 250", hub: "34, 211, 238", packet: "251, 146, 60", strength: 0.5 },
   };
-  const LINK_DISTANCE = 190;
+  const LINK_DISTANCE = 200;
   const FRAME_MS = 1000 / 30;
 
   const canvas = document.createElement("canvas");
