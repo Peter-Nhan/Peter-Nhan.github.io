@@ -10,6 +10,7 @@
 //   Number of nodes, drift speed . resize()
 //   Faintness behind the text .... fade()
 //   Number and speed of packets .. move()
+//   Glow when a packet arrives ... move() and draw()
 //   Line, node and packet sizes .. draw()
 //
 // More nodes, longer links and a higher frame rate all use more CPU, so check on a phone too.
@@ -105,6 +106,10 @@
       // TWEAK packet speed: 90 is pixels per second.
       p.progress += (90 * seconds) / Math.max(40, Math.hypot(p.to.x - p.from.x, p.to.y - p.from.y));
     }
+    // TWEAK arrival glow: how many seconds a node glows after a packet reaches it.
+    const GLOW_SECONDS = 0.8;
+    for (const n of nodes) if (n.glow) n.glow = Math.max(0, n.glow - seconds / GLOW_SECONDS);
+    for (const p of packets) if (p.progress >= 1) p.to.glow = 1;
     packets = packets.filter((p) => p.progress < 1);
   }
 
@@ -139,6 +144,12 @@
       // TWEAK node sizes (radius in pixels): 10 is the glow around a hub, 5 a hub, 3 a normal node.
       if (n.hub) dot(n.x, n.y, 10, c.hub, alpha * 0.25);
       dot(n.x, n.y, n.hub ? 5 : 3, n.hub ? c.hub : c.link, alpha);
+      if (n.glow) {
+        // TWEAK arrival glow size (radius in pixels): 16 is the halo, 4 or 6 the bright core.
+        const g = fade(n.x) * n.glow;
+        dot(n.x, n.y, 16, c.packet, g * 0.2);
+        dot(n.x, n.y, n.hub ? 6 : 4, c.packet, Math.min(1, g * 1.2));
+      }
     }
     for (const p of packets) {
       const x = p.from.x + (p.to.x - p.from.x) * p.progress;

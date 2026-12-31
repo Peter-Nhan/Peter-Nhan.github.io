@@ -43,6 +43,20 @@ html:not(.dark) .text-neutral-500 {
   color: rgb(var(--color-neutral-600));
 }
 
+/* Table of contents: the section being read. assets/js/site/toc-highlight.js sets the class. */
+.toc a {
+  transition: color 0.15s;
+}
+
+.toc a.toc-active {
+  font-weight: 700;
+  color: rgb(var(--color-primary-600));
+}
+
+html.dark .toc a.toc-active {
+  color: rgb(var(--color-primary-400));
+}
+
 /* Image viewer */
 .article-content a:has(> figure img, > img),
 .article-content img:not(.nozoom) {

@@ -1,4 +1,4 @@
-{{- range slice "background" "lightbox" }}
+{{- range slice "background" "lightbox" "toc-highlight" }}
   {{- with resources.Get (printf "js/site/%s.js" .) | minify | fingerprint }}
     <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
   {{- end }}
