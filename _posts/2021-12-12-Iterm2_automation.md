@@ -11,7 +11,7 @@ tags:
   - automate
   - lab
   - session
-description: We will dockerise the Python Flask Webhook Receiver, and look at the different requirements when thinking about building the container for your app.
+description: Use a Python script and a CSV file to open all your SSH and telnet lab sessions in iTerm2 at once, each in its own tab with a badge and colour.
 categories: posts
 ---
 If you are like me and love to use Iterm2 but hate repeatedly spinning multiple session in individual tabs and setting the badge for each every time manually.
