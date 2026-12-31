@@ -6,3 +6,8 @@ vendor
 Gemfile.lock
 .DS_Store
 docker-compose.yml
+
+# Hugo build output
+/public/
+/resources/
+.hugo_build.lock
