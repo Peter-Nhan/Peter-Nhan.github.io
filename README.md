@@ -36,3 +36,7 @@ For line numbers, start a code block with ```` ```python {linenos=table} ````.
 The preview includes drafts and future-dated posts.
 
 After a fresh clone, run `git submodule update --init` to fetch the theme.
+
+## Publish
+
+Push to `main`. GitHub Actions builds the site and publishes it; pull requests only test the build.
