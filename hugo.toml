@@ -1,0 +1,157 @@
+baseURL = "https://peter-nhan.github.io/"
+title = "My Playground"
+locale = "en"
+theme = "blowfish"
+timeZone = "Australia/Sydney"
+enableRobotsTXT = true
+summaryLength = 30
+# Show tags as written: "llm", not "Llm"
+capitalizeListTitles = false
+
+# Keep upper-case letters in URLs, e.g. /posts/CML-MCP/. Removing this breaks every existing post link.
+disablePathToLower = true
+
+[permalinks]
+  posts = "/posts/:slug/"
+
+# Read the date and URL from the filename: _posts/2026-07-15-CML-MCP.md
+[frontmatter]
+  date = [":filename", ":default"]
+
+[pagination]
+  pagerSize = 24
+
+# Search needs JSON. The RSS base name keeps the existing /feed.xml address.
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[outputFormats.RSS]
+  mediaType = "application/rss+xml"
+  baseName = "feed"
+
+[services.googleAnalytics]
+  ID = "G-DD91K9E2QY"
+
+[markup]
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.parser.attribute]
+      block = true
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+[related]
+  threshold = 0
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[[menus.main]]
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 10
+[[menus.main]]
+  name = "Tags"
+  pageRef = "/tags"
+  weight = 20
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 30
+
+[[menus.footer]]
+  name = "RSS feed"
+  url = "/feed.xml"
+  weight = 10
+
+[params]
+  description = "An Automation and Orchestration Journey"
+  logo = "/assets/images/space-invaders.png"
+  dateFormat = "January 2, 2006"
+  copyright = "&copy; { year } Peter Nhan. All views expressed in this personal blog are my own and does not represent the views of my employer."
+  colorScheme = "blowfish"
+  defaultAppearance = "dark"
+  autoSwitchAppearance = false
+  enableSearch = true
+  enableCodeCopy = true
+  disableImageZoom = true # assets/js/site/lightbox.js replaces it
+  defaultFeaturedImage = "/assets/images/MyPlayground_1200x627.png"
+  defaultSocialImage = "/assets/images/MyPlayground_1200x627.png"
+
+  [params.author]
+    name = "Peter Nhan"
+    image = "/assets/images/space-invaders.png"
+    headline = "An Automation and Orchestration Journey"
+    bio = "Constantly exploring, learning and sharing"
+    links = [
+      { email = "mailto:nhan.peter@gmail.com" },
+      { linkedin = "https://www.linkedin.com/in/peter-nhan/" },
+      { github = "https://github.com/Peter-Nhan/" },
+    ]
+
+  [params.seo]
+    metaDescriptionOrder = ["description", "summary", "site"]
+
+  [params.homepage]
+    layout = "profile"
+    showRecent = true
+    showRecentItems = 6
+    showMoreLink = true
+    cardView = true
+
+  [params.article]
+    showAuthor = true
+    showTableOfContents = true
+    showTaxonomies = true
+    showCategories = false
+    showRelatedContent = true
+    relatedContentLimit = 3
+    sharingLinks = ["linkedin", "email"]
+
+  [params.list]
+    cardView = true
+    groupByYear = true
+
+  [params.term]
+    cardView = true
+    showTableOfContents = false
+
+# Keep writing posts in _posts/ and images in assets/images/.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "_posts"
+    target = "content/posts"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  # Site styles live in assets/css/custom.css
+  [[module.mounts]]
+    source = "assets/css"
+    target = "assets/css"
+  # Animated background and image viewer
+  [[module.mounts]]
+    source = "assets/js/site"
+    target = "assets/js/site"
+  # Published as-is, so every existing /assets/images/ address keeps working
+  [[module.mounts]]
+    source = "assets/images"
+    target = "static/assets/images"
+  # Lets the theme resize the same images for thumbnails and faster pages
+  [[module.mounts]]
+    source = "assets/images"
+    target = "assets/assets/images"

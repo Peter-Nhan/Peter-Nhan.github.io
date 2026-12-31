@@ -1,21 +1,14 @@
 ---
 title: "Automate Transferwise with Python and Telegram"
-layout: single
+featureimage: /assets/images/2021-12-14-HighLevel.png
 tags:
   - Python
   - wise
   - TransferWise
   - Telegram
   - bot
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: Automate Transferwise currency check with Python and Telegram.
 categories: posts
-sitemap: true
-published: true
-pkeywords: Python, Automation, Wise, TransferWise, Telegram, Bot
 ---
 I have been using Wise or Transferwise (old name) for a while now. For those who do not know, Wise allows you to do currency exchange and transfer money around the world at a low cost. I am not sponsored by them, happy to be ... hint hint.. :-)
 
@@ -49,7 +42,7 @@ The Animated GIF below has been edited to be fast forward 10 mins ahead, from "/
 ***
 ### Prerequisites
 Before we proceed, there are some pre-requisites:
-* [Register for a Free Wise Sandbox account](https://sandbox.transferwise.tech/register/){:target="_blank"} and then grab the API Key. We need this API Key to talk to the Wise sandbox. This way we can use the Wise API that is available. Wise API reference link below. Please do not share the API key with anyone. 
+* [Register for a Free Wise Sandbox account](https://sandbox.transferwise.tech/register/) and then grab the API Key. We need this API Key to talk to the Wise sandbox. This way we can use the Wise API that is available. Wise API reference link below. Please do not share the API key with anyone. 
 [![](/assets/images/2021-12-14-WiseAPIKey.png)](/assets/images/2021-12-14-WiseAPIKey.png)
 
 * Create a bot in Telegram to get the Token for the bot. Start off by adding BotFather to your telegram and follow the steps in the screenshots below to create a bot of your own. Use you own "Name for your bot" and username for your bot. Grab the API token from BotFather - do not share with anyone
@@ -59,11 +52,11 @@ Before we proceed, there are some pre-requisites:
 [![](/assets/images/2021-12-14-Telegram2.png)](/assets/images/2021-12-14-Telegram2.png)
 
 Please refer to the Wise API reference guide for more details and for more other APi calls.
-[Wise API Reference - Exchange Rates](https://api-docs.transferwise.com/partners#exchange-rates-list){:target="_blank"}
+[Wise API Reference - Exchange Rates](https://api-docs.transferwise.com/partners#exchange-rates-list)
 
     https://api.sandbox.transferwise.tech/v1/rates?source=USD&target=AUD
 
-To follow along, the files are available here. [Github](https://github.com/Peter-Nhan/Wise_Telegram_Python){: .btn .btn--primary}
+To follow along, the files are available here. {{< button href="https://github.com/Peter-Nhan/Wise_Telegram_Python" target="_blank" >}}Github{{< /button >}}
 
 ***
 ### Code break down
@@ -80,7 +73,7 @@ Python file *wise-bot.py* needs the two API keys to be updated before we can pro
 - Line 81-86 - function that returns the currency now
 - Line 106-110 - the mapping of keywords that Python is listening on from Telegram and the function that will be triggered if there is a match.
 
-{% highlight python linenos %}
+```python {linenos=table}
 #!/usr/local/bin/python3
 import logging
 import requests
@@ -202,7 +195,7 @@ def main() -> None:
 
 if __name__ == '__main__':
     main()
-{% endhighlight %}
+```
 
 ***
 ### Summary

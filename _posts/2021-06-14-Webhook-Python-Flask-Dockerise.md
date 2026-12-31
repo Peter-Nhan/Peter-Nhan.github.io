@@ -1,21 +1,14 @@
 ---
 title: "Dockerise the Flask Webhook Receiver"
-layout: single
+featureimage: /assets/images/2021-06-14-DockerBridgeNetwork.png
 tags:
   - Python
   - Flask
   - Webhook
   - Docker
   - slim
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: We will dockerise the Python Flask Webhook Receiver, and look at the different requirements when thinking about building the container for your app.
 categories: posts
-sitemap: true
-published: true
-pkeywords: Python, Automation, Devnet, Devops, Flask, docker, webhook, dockerfile, image, container, dockerise, docker-compose, slim
 ---
 We will now dockerise the Python Flask Webhook Receiver, that we built over the last two posts.
 
@@ -24,7 +17,7 @@ Our requirements are quite straight-forward:
 - No need to have external volume to backup our json file, as our app provides the ability to download(backup) the received notifications json file.
 - If we make adjustments to the python file, we need to be able to easily re-build the docker image.
 
-To follow along, the files are available here. [Github](https://github.com/Peter-Nhan/Flask_webhook_receiver){: .btn .btn--primary}
+To follow along, the files are available here. {{< button href="https://github.com/Peter-Nhan/Flask_webhook_receiver" target="_blank" >}}Github{{< /button >}}
 
 We will be paying close attention to the following files:
 - Dockerfile - this is the file we will use to build our docker image. The focus here is what to package the image with.
@@ -32,13 +25,13 @@ We will be paying close attention to the following files:
 
 ***
 ### Code Breakdown - Dockerfile
-{% highlight dockerfile linenos %}
+```dockerfile {linenos=table}
 FROM python:slim
 ADD . /python-flask
 WORKDIR /python-flask
 RUN pip install -r requirements.txt
 CMD [ "python3", "flask_rx_web_view.py"]
-{% endhighlight %}
+```
 
 - Line 1 - python slim base image - docker build will use this create the image. More details below, as we explore which base image is the best to use - in terms of size and ease of use. 
 - Line 2 - we add all the files and folder into the image under a folder called "python-flask".
@@ -70,9 +63,8 @@ $ sudo docker build -t docker-webhook-slim:latest .
 - **docker-webhook-slim:latest** this is where you specify the name of the image 
 - **.** the trailing period " . " is used to specified where it should look for the Dockerfile. The " . " means in current folder where the command was issued.
 
-{: .notice--info} 
-<i class="fa fa-exclamation-triangle fa-2x" style="color:yellow"></i> <b>Tip:</b><br>
-Depending on your installation of docker, you may need the 'sudo' option in front of the docker command. 
+> [!TIP]
+> Depending on your installation of docker, you may need the 'sudo' option in front of the docker command. 
 
 ***
 ### Which base image to use
@@ -256,7 +248,7 @@ Compressed Size* from Docker hub.
 Looks like our Flask Webhook receiver app adds about 32 MB on top of the Base image size.
 Using Python Slim is an easy choice - it is 6 times smaller than python:3.9.1 and it passed the "Ease of use" test.
 
-The full list of docker python base images are available from [Docker Official Images](https://hub.docker.com/_/python?tab=tags&page=1&ordering=last_updated){: .btn .btn--primary}
+The full list of docker python base images are available from {{< button href="https://hub.docker.com/_/python?tab=tags&page=1&ordering=last_updated" target="_blank" >}}Docker Official Images{{< /button >}}
 
 ***
 ### Start our first container
@@ -339,13 +331,12 @@ $ sudo docker inspect Webhook-App | grep -A 50 NetworkSetting
 ]
 ```
 
-[![](/assets/images/2021-06-14-DockerBridgeNetwork.png){: .align-center}](/assets/images/2021-06-14-DockerBridgeNetwork.png)
+[![](/assets/images/2021-06-14-DockerBridgeNetwork.png)](/assets/images/2021-06-14-DockerBridgeNetwork.png)
 
-{: .notice--info} 
-<i class="fa fa-exclamation-triangle fa-2x" style="color:yellow"></i> <b>Tip:</b><br>
-Previous "docker run" leaves you attached to the container. To run the container detached or headless mode use the "-d" option. <br>
-Otherwise Ctrl-C will kill your container, and you will have to restart it with: <br>
-$ sudo docker restart Webhook-App
+> [!TIP]
+> Previous "docker run" leaves you attached to the container. To run the container detached or headless mode use the "-d" option. <br>
+> Otherwise Ctrl-C will kill your container, and you will have to restart it with: <br>
+> $ sudo docker restart Webhook-App
 
 To use "docker run" with detach '-d' option.
 ```bash
@@ -378,14 +369,14 @@ Docker-compose is taking those simple docker commands we saw above to the next l
 
 ### Code Breakdown - docker-compose.yml
 The content of docker-compose.yml
-{% highlight dockerfile linenos %}
+```dockerfile {linenos=table}
 version: "3.8"
 services:
   app:
     build: .
     ports:
       - "5443:5443"
-{% endhighlight %}
+```
 
 * **build** - specify the location of Dockerfile
 * **ports** - help map out the TCP port mapping - usually done with "docker build ..."
@@ -393,9 +384,8 @@ services:
 
 To kick it off - make sure this command issue in the same folder as where docker-compose.yml, Dockerfile, and where all the other files are.
 
-{: .notice--info} 
-<i class="fa fa-exclamation-triangle fa-2x" style="color:yellow"></i> <b>Notice:</b><br>
-It created a new network called "webhook_default", and with a new IP address range - 172.18.0.2
+> [!NOTE]
+> It created a new network called "webhook_default", and with a new IP address range - 172.18.0.2
 
 ```bash
 $ sudo docker-compose up

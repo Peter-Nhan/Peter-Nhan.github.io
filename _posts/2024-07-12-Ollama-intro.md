@@ -1,19 +1,13 @@
 ---
 title: "Running LLM locally with Ollama and Open WebUI"
-layout: single
+featureimage: /assets/images/2024-07-12-pull-image.png
 tags:
-  - docker
-  - ollama
+  - Docker
+  - Ollama
   - llm
-  - python
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
+  - Python
 description: To truly understand the hype behind AI, I needed to get my hands dirty and not just read or watch endless video about the topic. Here is a blog write up on running Local LLM with Ollama with Cisco UCS Compute.
 categories: posts
-sitemap: true
-pkeywords: docker, ollama, llm, python, langchain,
 ---
 One of the perks of my job is having access to hardware and software with which I can play and experiment. To truly understand the hype behind AI, I needed to get my hands dirty, not just read or watch endless videos on the topic.
 
@@ -37,7 +31,7 @@ Here is a quick outline:
 ### Code break down
 > Analysis of Docker-Compose.yml file
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 ---
 services:
   ollama-server:
@@ -61,7 +55,7 @@ services:
       - "3010:8080"
     extra_hosts:
       - host.docker.internal:host-gateway
-{% endhighlight %}
+```
 
 *Line 7* - Ollama Server exposes port 11434 for its API.
 

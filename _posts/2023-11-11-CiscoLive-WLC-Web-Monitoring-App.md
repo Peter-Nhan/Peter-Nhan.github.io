@@ -1,6 +1,6 @@
 ---
 title: "Cisco Live WLC Web Monitoring App"
-layout: single
+featureimage: /assets/images/2023-11-11_APs.jpg
 tags:
   - WLC
   - Python
@@ -8,14 +8,8 @@ tags:
   - netmiko
   - Gunicorn
   - NGINX
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: Exploring the power of Python Flask, we will use Python Flask to act as a monitoring service. Flask route will trigger show commands on the WLC, and the output from the WLC will be parse to Flask. Source Code available on Github.
 categories: posts
-sitemap: true
-pkeywords: Python, Automation, Cisco, Devnet, Devops, Flask, nginx, Cisco, WLC
 ---
 During the recent Cisco Live Melbourne 2023. I was involved in the Cisco NOC (Network Operations) teams. We were tasked to bring our own (bump in) Cisco Networking infrastructure to the MCEC (Melbourne Convention and Exhibition Centre).
 
@@ -51,9 +45,9 @@ Please Note: Images below has their AP name, IP address, and Mac address pixelat
 
 Some screenshots from mobile device in landscape and portrait mode.
 [![](/assets/images/2023-11-11-AP-Summary.jpg)](/assets/images/2023-11-11-AP-Summary.jpg)
-[![](/assets/images/2023-11-11-AP-Most-Clients.jpg){:width="40%" }](/assets/images/2023-11-11-AP-Most-Clients.jpg)
+<a href="/assets/images/2023-11-11-AP-Most-Clients.jpg"><img src="/assets/images/2023-11-11-AP-Most-Clients.jpg" width="40%" alt=""></a>
 
-Before we begin to break down the code - you can grab a copy from  [GitHub - CiscoLive_WLC_Flask](https://github.com/Peter-Nhan/CiscoLive_WLC_Flask){: .btn .btn--primary} <br>
+Before we begin to break down the code - you can grab a copy from  {{< button href="https://github.com/Peter-Nhan/CiscoLive_WLC_Flask" target="_blank" >}}GitHub - CiscoLive_WLC_Flask{{< /button >}} <br>
 
 ***
 ### Code break down
@@ -63,7 +57,7 @@ Python file *app.py* has some hardcoded username and password not best practice 
 
 The function grab_cli_output collects show commands from the WLC and returns output to anouther function that called it.
 
-{% highlight python linenos %}
+```python {linenos=table}
 from flask import Flask, render_template, send_from_directory
 from netmiko import ConnectHandler
 import os
@@ -86,7 +80,7 @@ def grab_cli_output(cli):
     net_connect.disconnect()
 
     return output
-{% endhighlight %}
+```
 
 
 A number of flask route has been created. This determines how the Flask WSGI App should treat the incoming http request.
@@ -101,7 +95,7 @@ A number of flask route has been created. This determines how the Flask WSGI App
 Once the Flask WSGI APP recieves the request for a particular route it will trigger a called particular function. <br><br>
 For example, if it receives a request for http://x.x.x.x:8081/ap_sum it will be routed to line 6 below. The App will collect and parse the "show ap summary" from the configured WLC, it will then pass the parse values to the template to be rendered.
 
-{% highlight python linenos %}
+```python {linenos=table}
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -146,14 +140,13 @@ def show_ap_summary():
 
     # Render the template with the AP details
     return render_template('ap_summary.html', ap_details=ap_details, total_ap=total_ap)
-{% endhighlight %}
+```
 
 ### Template break down
 The template uses a combination of CSS boostrap template and variables (ap_details and total_ap) passed in from our app.py
 > Analysis of ap_summary.html 
 
-{% highlight html %}
-{% raw %}
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -190,8 +183,7 @@ The template uses a combination of CSS boostrap template and variables (ap_detai
 </div>
 </body>
 </html>
-{% endraw %}
-{% endhighlight %}
+```
 
 ### Docker and config files break down
 The Github repo - [GitHub - CiscoLive_WLC_Flask](https://github.com/Peter-Nhan/CiscoLive_WLC_Flask) has the following file and directory structure.
@@ -228,7 +220,7 @@ File and Directory structure:
 **Gunicorn Flask** 
 > Analysis of Gunicorn/Flask dockerfile 
 
-{% highlight dockerfile linenos %}
+```dockerfile {linenos=table}
 # Python + Flask + Gunicorn
 FROM python:slim
 COPY requirements.txt /
@@ -238,14 +230,14 @@ COPY . /app
 WORKDIR /app
 EXPOSE 8081
 CMD ["gunicorn", "--workers", "4", "--bind", "0.0.0.0:8081", "app:app"]
-{% endhighlight %}
+```
 
 Gunicorn Flask image will be built based on python slim image, the app.py file will be copy into the image and the default CMD for gunicorn with IP address bounded to port 8081, will be applied to the app.py application.
 
 **Nginx** 
 > Analysis of nginx.conf 
 
-{% highlight config linenos %}
+```nginx {linenos=table}
 upstream flask_gunicorn {
     server flask-gunicorn-python-app:8081;
     # flask-gunicorn-python-app should match the container name in the docker compose file
@@ -264,18 +256,18 @@ server {
         proxy_redirect off;
     }
 }
-{% endhighlight %}
+```
 
 Line 2 - nginx points to the flask-gunicorn-python-app container on port 8081 <br>
 Line 8 - nginx will listen on port 80 - I will use docker-compose file to map this to 8088 <br>
 line 13 - points to the upstream server that was defined in line 1 <br>
 
-{% highlight dockerfile linenos %}
+```dockerfile {linenos=table}
 FROM nginx:latest
 
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d
-{% endhighlight %}
+```
 
 Nginx image will be built from the nginx latest, we remove the default config and will be using the config file that we just went through.
 

@@ -1,19 +1,13 @@
 ---
 title: "RAG + Embedding with AnythingLLM and Ollama"
-layout: single
+featureimage: /assets/images/2024-07-23-Check.jpg
 tags:
-  - docker
-  - ollama
+  - Docker
+  - Ollama
   - llm
   - anythingllm
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: Using Ollama with AnythingLLM enhances the capabilities of your local Large Language Models (LLMs) by providing a suite of functionalities that are particularly beneficial for private and sophisticated interactions with documents.
 categories: posts
-sitemap: true
-pkeywords: docker, ollama, llm, python, anythingLLM,
 ---
 This blog post is to demonstrate how easy and accessible RAG capabilities are when we leverage the strengths of AnythingLLM and Ollama to enable Retrieval-Augmented Generation (RAG) capabilities for various document types.
 
@@ -41,7 +35,7 @@ Here is a quick outline:
 ### Code break down
 > Analysis of Docker-Compose.yml file
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 services:
   ollama-server:
     image: ollama/ollama:latest
@@ -96,7 +90,7 @@ services:
       - "3001:3001"
     extra_hosts:
       - host.docker.internal:host-gateway
-{% endhighlight %}
+```
 
 *Line 6* - Ollama Server exposes port 11434 for its API.
 

@@ -1,21 +1,15 @@
 ---
 title: "SyncThing to sync my Obsidian folders across different platforms"
-layout: single
+featureimage: /assets/images/2024-06-29-MacBook.png
 tags:
-  - docker
+  - Docker
   - Sync
   - SyncThing
   - Obsidian
   - Compose
   - backup
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: I started to use Obsidian as an PKM (Personal Knowledge Management) - needed a way to sync data across multiple platform - Android, Apple Mac and Linux. Rather not keep my private obsidian notes in the cloud storage - like box, google drive etc..
 categories: posts
-sitemap: true
-pkeywords: Sync, docker, Compose, obsidian, 
 ---
 I recently stumbled across a book called "Building a second brain" by Tiago Forte. The book talks about the use of PKM (Personal Knowledge management) as a Second Brain to manage the knowledge and facts that we have acquired through our lives. This frees up the biological brain to be more creative and be more present.
 
@@ -64,7 +58,7 @@ Note: Ideally run the docker instance in Host Network Mode as this exposes the p
 > Analysis of Docker-Compose.yml file
 
 
-{% highlight yaml linenos %}
+```yaml {linenos=table}
 ---
 services:
   syncthing:
@@ -80,14 +74,14 @@ services:
       - /mnt/SyncThing:/data
     network_mode: host
     restart: unless-stopped
-{% endhighlight %}
+```
 
 *Line 8 and 9* - allows our containers to map the container's internal user to a local user on the host machine. On the host machine I use an user called 'drone'. Do the following to find out the id for the user(UID) and the group(GID) for your file.
 
-{% highlight bash linenos %}
+```bash {linenos=table}
 > id drone
 uid=1000(drone) gid=1000(drone) groups=1000(drone),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),110(lxd),999(docker)
-{% endhighlight %}
+```
 
 *Line 12* - maps a folder on the host /home/drone/docker/syncthing to the directory inside the container /var/syncthing - this is where all the SyncThing configurations are stored.
 
@@ -98,11 +92,11 @@ uid=1000(drone) gid=1000(drone) groups=1000(drone),4(adm),24(cdrom),27(sudo),30(
 In the same folder as where your docker compose file sits, issue 'docker compose up -d' to install and start the container.
 Once its status is "healthy", you can browse to it on port 8384. http://x.x.x.x:8384
 
-{% highlight bash linenos %}
+```bash {linenos=table}
 > docker ps
 CONTAINER ID   IMAGE                   COMMAND                  CREATED          STATUS                    PORTS                                                                                  NAMES
 d8d0e7d021b6   syncthing/syncthing     "/bin/entrypoint.sh …"   14 minutes ago   Up 14 minutes (healthy)                                                                                          syncthing
-{% endhighlight %}
+```
 
 ### Things to be aware of and minor tweaks
 
@@ -139,7 +133,7 @@ Below is a screen shot from SyncThing on the phone of the laptop. Note the IP ad
 * IP address is from DHCP subnet that the phone provides to the laptop, while on the tethered Wifi connection.
 * Connection Type is using TCP LAN to sync between phone and Laptop.
 
-[![](/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png){: width="300" }](/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png)
+<a href="/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png"><img src="/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png" width="300" alt=""></a>
 
 Below is a screen shot from SyncThing on the Laptop of the phone.
 * IP address is the phone IP address on the tethered Wifi connection.

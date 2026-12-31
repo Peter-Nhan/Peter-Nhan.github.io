@@ -1,42 +1,32 @@
 ---
 title: "Python Flask Webhook Receiver with WebUI"
-layout: single
 tags:
   - Python
   - Flask
   - Curl
   - Webhook
   - bootstrap
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: We build on top of the Python Flask Webhook Receiver. Add a WebUI to view the log. Most of the HTML code would be bootstrapped. And we will talk about flask and Jinja2 relationship
 categories: posts
-sitemap: true
-published: true
-pkeywords: Python, Automation, Cisco, Devnet, DevOps, Flask, webhook, bootstrap, jinja2
 ---
 Taking the Python Flask Webhook Receiver to the next level, but still exploring the power of Flask. We are using Flask to display the content of the json file, which we used to store all the webhook we received. We will use and discuss a technique of building HTML called Bootstrap.
 
-To follow along, the files are available here. [Github](https://github.com/Peter-Nhan/Flask_webhook_receiver){: .btn .btn--primary}
+To follow along, the files are available here. {{< button href="https://github.com/Peter-Nhan/Flask_webhook_receiver" target="_blank" >}}Github{{< /button >}}
 
-{: .notice--info} 
-<i class="fa fa-exclamation-triangle fa-2x" style="color:yellow"></i> <b>Important:</b><br>
-If you are playing along - remember to 'pip3 install requirements.txt'. This will install the required libraries used by the python script.
+> [!IMPORTANT]
+> If you are playing along - remember to 'pip3 install requirements.txt'. This will install the required libraries used by the python script.
 
 ### Quick demo
 
 After kicking off the flask_rx_web_view.py, I can browse to https://10.66.69.22:5443/log (ignore the security pop up - we do not have proper certificate in place - "Accept the Risk and Continue"). The webpage will display the content of the log and will refreshed every 10 seconds. I have also test fire a curl webhook at the webhook receiver, and you can see it update after the 10 seconds. 
 
-{: .notice--info} 
-<i class="fa fa-exclamation-triangle fa-2x" style="color:yellow"></i> <b>Important:</b><br>
-Your IP address of the device you are running the python code maybe different to mine. The IP address where I ran the 
-'python3 flask_rx_web_view.py' is 10.66.69.22.
+> [!IMPORTANT]
+> Your IP address of the device you are running the python code maybe different to mine. The IP address where I ran the 
+> 'python3 flask_rx_web_view.py' is 10.66.69.22.
 
 The top of the web page has a navigation bar, that has options to allow you to manually refreshed the page and a button to download the json file. These were added by "bootstrapping" the HTML in the template folder. More details below.
 
-[![](/assets/images/2021-06-03_Auto_Refresh_animated.gif){: .align-center}](/assets/images/2021-06-03_Auto_Refresh_animated.gif)
+[![](/assets/images/2021-06-03_Auto_Refresh_animated.gif)](/assets/images/2021-06-03_Auto_Refresh_animated.gif)
 
 ```bash
 $ python3 flask_rx_web_view.py
@@ -106,7 +96,6 @@ This section of bootstrap.html creates two links:
 * "Download all_webhooks_detailed.json" button to allow you to download the file - **Note** the variable that is surrounded double curly brackets (filenamez_var), thiswas  passed into the HTML code via the python call (see next section)
 
 ```html
-{% raw %}
 <!-- Create a link on web page call "Refresh Page" to reload the page manually -->
           <li class="nav-item active">
             <a class="nav-link" href="/log">Refresh Page
@@ -117,7 +106,6 @@ This section of bootstrap.html creates two links:
             <a button type="button" href="/download" class="btn btn-success">Download {{ filename_var }}</button>
             </a>  
           </li>
-{% endraw %}
 ```
 
 Notice the doubly curly brackets are the two Jinja2 variable:
@@ -126,7 +114,6 @@ Notice the doubly curly brackets are the two Jinja2 variable:
 These content are passed in via the flask in the python code.
 
 ```html
-{% raw %}
     <main role="main" class="container">
       <div class="starter-template">
         <div class="alert alert-success" role="alert">
@@ -137,7 +124,6 @@ These content are passed in via the flask in the python code.
       <pre>{{ content_var }}</pre>
     </div>
   </main>
-{% endraw %}
 ```
 
 
@@ -152,7 +138,7 @@ Once triggered it will open a filename *all_webhooks_detailed.json*, and save th
 | content_of_file, save_webhook_output_file | content_var, filename_var  |
 
 
-{% highlight python linenos %}
+```python {linenos=table}
 save_webhook_output_file = "all_webhooks_detailed.json"
 ..
 ..
@@ -162,17 +148,17 @@ def log():
     with open(save_webhook_output_file, "r") as f: 
         content_of_file = f.read() 
     return render_template('bootstrap.html', content_var = content_of_file, filename_var = save_webhook_output_file)
-{% endhighlight %}
+```
 
 - **https://x.x.x.x:5433/downloads**
 Once this call is triggered it will send the file with filename stored in the variable *save_webhook_output_file* to clients web browser.
 
-{% highlight python linenos %}
+```python {linenos=table}
 # Download the logs file
 @app.route("/download", methods=['GET'])  # create a route for /download, method GET
 def download():
     return send_file(save_webhook_output_file, as_attachment=True)
-{% endhighlight %}
+```
 
 ***
 ### Summary

@@ -1,0 +1,121 @@
+.main-menu .logo {
+  max-height: 2.75rem;
+  width: auto;
+}
+
+/* Keep buttons in one piece instead of splitting across lines */
+.prose a[role="button"] {
+  display: inline-block;
+  margin: 0.25rem 0;
+}
+
+/* Site background. assets/js/site/background.js draws the moving network on top. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(56rem 40rem at 100% 0%, rgba(59, 130, 246, 0.38), transparent 70%),
+    radial-gradient(56rem 40rem at 0% 100%, rgba(6, 182, 212, 0.34), transparent 70%),
+    linear-gradient(135deg, #e0ecff, #f3f8ff 45%, #dff6fb);
+}
+
+html.dark body::before {
+  background:
+    radial-gradient(60rem 36rem at 88% -8%, rgba(37, 99, 235, 0.32), transparent 70%),
+    radial-gradient(50rem 34rem at 0% 100%, rgba(8, 145, 178, 0.22), transparent 70%),
+    linear-gradient(180deg, #0b1224, #0f172a);
+}
+
+#network-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+/* Grey text needs to be darker on the coloured light background */
+html:not(.dark) .text-neutral-500 {
+  color: rgb(var(--color-neutral-600));
+}
+
+/* Image viewer */
+.article-content a:has(> figure img, > img),
+.article-content img:not(.nozoom) {
+  cursor: zoom-in;
+}
+
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(2, 6, 23, 0.92);
+}
+
+.lightbox-stage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 4rem 1rem 1rem;
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 0.375rem;
+}
+
+.lightbox.can-enlarge img {
+  cursor: zoom-in;
+}
+
+.lightbox.is-enlarged img {
+  max-width: none;
+  max-height: none;
+  flex-shrink: 0;
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background: rgb(var(--color-primary-200));
+}
+
+@media print {
+  body::before,
+  #network-background {
+    display: none;
+  }
+}

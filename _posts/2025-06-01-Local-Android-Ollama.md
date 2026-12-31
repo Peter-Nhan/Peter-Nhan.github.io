@@ -1,20 +1,14 @@
 ---
 title: "Running Ollama locally on Android device"
-layout: single
+featureimage: /assets/images/2025-06-01-Android.png
 tags:
   - Android
   - Ollama
   - llm
   - Ollama app
   - samsung
-toc: true
-toc_label: "Outline"
-toc_icon: "fa fa-spinner fa-spin"
-toc_sticky: True
 description: This is just the beginning. As mobile hardware continues to advance, and as open-source projects like Ollama mature and optimize for mobile architectures, the idea of having powerful, locally-run AI models in our pockets will become increasingly commonplace.
 categories: posts
-sitemap: true
-pkeywords: Android, Ollama, llm, python, Ollama app, samsung, apk
 ---
 
 **The Future is Local, and it's Mobile**
@@ -68,8 +62,8 @@ pkg install ollama
 
 > All LLM downloaded will be stored with the Termux App - so if Termux App is un-installed or the storage for the application is clear via "clear data" option, then the LLM will be deleted as well.
 
-[![](/assets/images/2025-06-01-Termux-settings.jpeg){: width="250" }](/assets/images/2025-06-01-Termux-settings.jpeg)
-[![](/assets/images/2025-06-01-Termux-settings-clear_data.jpeg){: width="250" }](/assets/images/2025-06-01-Termux-settings-clear_data.jpeg)
+<a href="/assets/images/2025-06-01-Termux-settings.jpeg"><img src="/assets/images/2025-06-01-Termux-settings.jpeg" width="250" alt=""></a>
+<a href="/assets/images/2025-06-01-Termux-settings-clear_data.jpeg"><img src="/assets/images/2025-06-01-Termux-settings-clear_data.jpeg" width="250" alt=""></a>
 
 
 > The ollama binary is kept in bin folder /data/data/com.termux/files/usr/bin/
@@ -138,14 +132,14 @@ http://localhost:11434
 ```
 This will allow us to interact with Ollama Server through the Ollama App interface.
 
-[![](/assets/images/2025-06-01-ollama-setting-1.jpeg){: width="250" }](/assets/images/2025-06-01-ollama-setting-1.jpeg)
-[![](/assets/images/2025-06-01-ollama-setting-2.jpeg){: width="250" }](/assets/images/2025-06-01-ollama-setting-2.jpeg){: width="250" }
+<a href="/assets/images/2025-06-01-ollama-setting-1.jpeg"><img src="/assets/images/2025-06-01-ollama-setting-1.jpeg" width="250" alt=""></a>
+<a href="/assets/images/2025-06-01-ollama-setting-2.jpeg"><img src="/assets/images/2025-06-01-ollama-setting-2.jpeg" width="250" alt=""></a>
 
 The ollama app allows the user to interact with the selected model and allows for new LLM to be downloaded from the Ollama library.
 
-[![](/assets/images/2025-06-01-ollama-LLM-download.gif){: width="250" }](/assets/images/2025-06-01-ollama-LLM-download.gif){: width="250" }
-[![](/assets/images/2025-06-01-Termux-memory.jpg){: width="250" }](/assets/images/2025-06-01-Termux-memory.jpg){: width="250" }
-[![](/assets/images/2025-06-01-ollama-App.gif){: width="250" }](/assets/images/2025-06-01-ollama-App.gif){: width="250" }
+<a href="/assets/images/2025-06-01-ollama-LLM-download.gif"><img src="/assets/images/2025-06-01-ollama-LLM-download.gif" width="250" alt=""></a>
+<a href="/assets/images/2025-06-01-Termux-memory.jpg"><img src="/assets/images/2025-06-01-Termux-memory.jpg" width="250" alt=""></a>
+<a href="/assets/images/2025-06-01-ollama-App.gif"><img src="/assets/images/2025-06-01-ollama-App.gif" width="250" alt=""></a>
 
 With Termux running and nothing else, the phone has about 4.5 Gigs of RAM free. I have tested with some smaller LLM from Ollama Library. There is some latency in the reply, but still pretty good for a phone.
 
