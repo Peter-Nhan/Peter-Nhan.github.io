@@ -83,6 +83,7 @@ disablePathToLower = true
   autoSwitchAppearance = false
   enableSearch = true
   enableCodeCopy = true
+  disableImageZoom = true # assets/js/site/lightbox.js replaces it
   defaultFeaturedImage = "/assets/images/MyPlayground_1200x627.png"
   defaultSocialImage = "/assets/images/MyPlayground_1200x627.png"
 
@@ -142,6 +143,10 @@ disablePathToLower = true
   [[module.mounts]]
     source = "assets/css"
     target = "assets/css"
+  # Animated background and image viewer
+  [[module.mounts]]
+    source = "assets/js/site"
+    target = "assets/js/site"
   # Published as-is, so every existing /assets/images/ address keeps working
   [[module.mounts]]
     source = "assets/images"
