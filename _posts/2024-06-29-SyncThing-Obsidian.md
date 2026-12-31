@@ -2,7 +2,7 @@
 title: "SyncThing to sync my Obsidian folders across different platforms"
 featureimage: /assets/images/2024-06-29-MacBook.png
 tags:
-  - docker
+  - Docker
   - Sync
   - SyncThing
   - Obsidian

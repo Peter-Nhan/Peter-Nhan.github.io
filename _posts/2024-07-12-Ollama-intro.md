@@ -2,10 +2,10 @@
 title: "Running LLM locally with Ollama and Open WebUI"
 featureimage: /assets/images/2024-07-12-pull-image.png
 tags:
-  - docker
-  - ollama
+  - Docker
+  - Ollama
   - llm
-  - python
+  - Python
 description: To truly understand the hype behind AI, I needed to get my hands dirty and not just read or watch endless video about the topic. Here is a blog write up on running Local LLM with Ollama with Cisco UCS Compute.
 categories: posts
 ---

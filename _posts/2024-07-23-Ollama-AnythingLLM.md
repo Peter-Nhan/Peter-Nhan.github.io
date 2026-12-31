@@ -2,8 +2,8 @@
 title: "RAG + Embedding with AnythingLLM and Ollama"
 featureimage: /assets/images/2024-07-23-Check.jpg
 tags:
-  - docker
-  - ollama
+  - Docker
+  - Ollama
   - llm
   - anythingllm
 description: Using Ollama with AnythingLLM enhances the capabilities of your local Large Language Models (LLMs) by providing a suite of functionalities that are particularly beneficial for private and sophisticated interactions with documents.

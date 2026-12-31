@@ -94,7 +94,6 @@ disablePathToLower = true
     links = [
       { email = "mailto:nhan.peter@gmail.com" },
       { linkedin = "https://www.linkedin.com/in/peter-nhan/" },
-      { x-twitter = "https://twitter.com/PeterNhan" },
       { github = "https://github.com/Peter-Nhan/" },
     ]
 
@@ -115,7 +114,7 @@ disablePathToLower = true
     showCategories = false
     showRelatedContent = true
     relatedContentLimit = 3
-    sharingLinks = ["linkedin", "twitter", "facebook", "email"]
+    sharingLinks = ["linkedin", "email"]
 
   [params.list]
     cardView = true
