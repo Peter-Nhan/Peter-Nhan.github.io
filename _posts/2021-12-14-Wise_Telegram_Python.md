@@ -2,14 +2,17 @@
 title: "Automate Transferwise with Python and Telegram"
 featureimage: /assets/images/2021-12-14-HighLevel.png
 tags:
-  - Python
+  - python
   - wise
-  - TransferWise
-  - Telegram
+  - telegram
   - bot
 description: "Wise won't let you set a target exchange rate, so I got Python and Telegram to do the watching. Get an alert when AUD to USD hits your number, then convert at the right moment."
 categories: posts
 ---
+{{< alert "circle-info" >}}
+**Written in 2021.** The Wise API and sandbox may have changed since, so check the current Wise documentation before relying on the calls shown.
+{{< /alert >}}
+
 I have been using Wise or Transferwise (old name) for a while now. For those who do not know, Wise allows you to do currency exchange and transfer money around the world at a low cost. I am not sponsored by them, happy to be ... hint hint.. :-)
 
 Jokes aside, when I found out there was API available to interact with the Wise platform I was quite excited. One of the biggest pain point for me in using the platform or the App, is that it does not let you set a target exchange rate to trigger the transfer. So you had to manually check the App or webpage constantly.
@@ -21,7 +24,7 @@ There is a Wise API to trigger the currency conversion for you but I am not so b
 
 High Level flow of API calls below.
 
-[![](/assets/images/2021-12-14-HighLevel.png)](/assets/images/2021-12-14-HighLevel.png)
+[![Diagram of a Python script on a Raspberry Pi calling the Wise API for exchange rates and the Telegram API to exchange messages with a phone](/assets/images/2021-12-14-HighLevel.png)](/assets/images/2021-12-14-HighLevel.png)
 
 ***
 ### My Setup
@@ -37,19 +40,19 @@ Outline of the Telegram app commands implemented:
 
 The Animated GIF below has been edited to be fast forward 10 mins ahead, from "/tw_on .." command to show Python responding with a currency check, since the currency price is better than targeted one.
 
-[![](/assets/images/2021-12-14-Wise.gif)](/assets/images/2021-12-14-Wise.gif)
+[![Animated demo of the Telegram bot replying with a currency rate alert](/assets/images/2021-12-14-Wise.gif)](/assets/images/2021-12-14-Wise.gif)
 
 ***
 ### Prerequisites
 Before we proceed, there are some pre-requisites:
 * [Register for a Free Wise Sandbox account](https://sandbox.transferwise.tech/register/) and then grab the API Key. We need this API Key to talk to the Wise sandbox. This way we can use the Wise API that is available. Wise API reference link below. Please do not share the API key with anyone. 
-[![](/assets/images/2021-12-14-WiseAPIKey.png)](/assets/images/2021-12-14-WiseAPIKey.png)
+[![Wise sandbox account settings with the API tokens section and the API key highlighted](/assets/images/2021-12-14-WiseAPIKey.png)](/assets/images/2021-12-14-WiseAPIKey.png)
 
 * Create a bot in Telegram to get the Token for the bot. Start off by adding BotFather to your telegram and follow the steps in the screenshots below to create a bot of your own. Use you own "Name for your bot" and username for your bot. Grab the API token from BotFather - do not share with anyone
 
-[![](/assets/images/2021-12-14-Telegram1.png)](/assets/images/2021-12-14-Telegram1.png)
+[![Telegram chat with BotFather listing the commands for creating and managing bots](/assets/images/2021-12-14-Telegram1.png)](/assets/images/2021-12-14-Telegram1.png)
 
-[![](/assets/images/2021-12-14-Telegram2.png)](/assets/images/2021-12-14-Telegram2.png)
+[![Telegram chat with BotFather confirming the new bot and showing its HTTP API token](/assets/images/2021-12-14-Telegram2.png)](/assets/images/2021-12-14-Telegram2.png)
 
 Please refer to the Wise API reference guide for more details and for more other APi calls.
 [Wise API Reference - Exchange Rates](https://api-docs.transferwise.com/partners#exchange-rates-list)
@@ -65,6 +68,10 @@ To follow along, the files are available here. {{< button href="https://github.c
 Python file *wise-bot.py* needs the two API keys to be updated before we can proceed, see above on how to get them:
 - Line 8 - Needs the TransferWise Auth Token (API Key) 
 - Line 10 - Needs the Telegram Bot Token (API Token)
+{{< alert "lock" >}}
+Treat both keys as passwords. Keep them out of source control, and revoke and regenerate any key that has been exposed.
+{{< /alert >}}
+
 - Line 12 - check currency every 600 seconds - can be modified to what ever you like
 - Line 23-36 - function describes what functions is available as well as print some extra bits of informations
 - Line 38-48 - function that check the exchange rate and is schedule to be re-occurring

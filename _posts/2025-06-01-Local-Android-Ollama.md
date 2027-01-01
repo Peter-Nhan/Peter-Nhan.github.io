@@ -2,11 +2,13 @@
 title: "Running Ollama locally on Android device"
 featureimage: /assets/images/2025-06-01-Android.png
 tags:
-  - Android
-  - Ollama
+  - ollama
   - llm
-  - Ollama app
-  - samsung
+  - ai
+  - android
+  - self-hosted
+series: ["Running LLMs Locally with Ollama"]
+series_order: 3
 description: "Your spare Android phone can run an AI model with no cloud, no subscription and no data leaving the device. Here's how to run Ollama on it, and what to expect from performance and battery."
 categories: posts
 ---
@@ -46,24 +48,33 @@ Of course, this is still bleeding edge. Here are a few things to keep in mind:
 * **LLM** from [Ollama Library](https://www.Ollama.com/library). Use the library as a reference to determine size and the name to be used.
 * **Android device** - Samsung S24 Ultra 12 GB memory and 256 GB storage.
 
-[![](/assets/images/2025-06-01-Android.png)](/assets/images/2025-06-01-Android.png)
+[![Diagram of an Android phone running the Ollama server in Termux and the Ollama App connecting over port 11434](/assets/images/2025-06-01-Android.png)](/assets/images/2025-06-01-Android.png)
 
 ***
 ### Setting up Ollama Server within the Termux App.
-Firstly, install "Termux" application from the Google Play Store, once installed open up the application.
-Then follow the steps below to install the ollama server.
+Follow the steps below to install the Ollama server.
 
-The following Termux Command line are needed to setup Ollama server.
-```
+{{< steps >}}
+{{< step number="1" title="Install Termux" >}}
+Install the "Termux" application from the Google Play Store, then open it.
+{{< /step >}}
+{{< step number="2" title="Set up storage and update packages" >}}
+```bash
 termux-setup-storage
 pkg update && pkg upgrade -y
+```
+{{< /step >}}
+{{< step number="3" title="Install the Ollama server" >}}
+```bash
 pkg install ollama
 ```
+{{< /step >}}
+{{< /steps >}}
 
 > All LLM downloaded will be stored with the Termux App - so if Termux App is un-installed or the storage for the application is clear via "clear data" option, then the LLM will be deleted as well.
 
-<a href="/assets/images/2025-06-01-Termux-settings.jpeg"><img src="/assets/images/2025-06-01-Termux-settings.jpeg" width="250" alt=""></a>
-<a href="/assets/images/2025-06-01-Termux-settings-clear_data.jpeg"><img src="/assets/images/2025-06-01-Termux-settings-clear_data.jpeg" width="250" alt=""></a>
+<a href="/assets/images/2025-06-01-Termux-settings.jpeg"><img src="/assets/images/2025-06-01-Termux-settings.jpeg" width="250" alt="Android App info screen for Termux with the Storage entry highlighted"></a>
+<a href="/assets/images/2025-06-01-Termux-settings-clear_data.jpeg"><img src="/assets/images/2025-06-01-Termux-settings-clear_data.jpeg" width="250" alt="Android storage screen for Termux showing the Clear data option"></a>
 
 
 > The ollama binary is kept in bin folder /data/data/com.termux/files/usr/bin/
@@ -72,7 +83,7 @@ pkg install ollama
 ### Ollama Server commands
 The following are the available Ollama command options
 
-```
+```text
 $ ollama
 Usage:
   ollama [flags]
@@ -103,22 +114,22 @@ Use the command below to start the ollama server, the server will open port 1143
 We will take the "ollama App" approach since it is easier to use, but the ollama command option is available if you want to stay hardcore!
 
 Start the ollama server with:
-```
+```bash
 ollama serve &
 ```
 The following options are only available after the server has started.
 * Example: pull(Download) and run deepseek-r1:1.5b
-```
+```bash
 ollama run deepseek-r1:1.5b
 ```
 
 * Example: pull(Download) deepseek-r1:1.5b
-```
+```bash
 ollama pull deepseek-r1:1.5b
 ```
 
 * Example: List what models are available
-```
+```bash
 ollama list
 ```
 
@@ -127,19 +138,19 @@ Once the ollama server has started, the server will open port 11434, so that "Ol
 ### Ollama App
 Download the "Ollama App" from the github link above and install the APK.
 Configure the Ollama App, bychanging the "Settings" host to point to ourselves (localhost) on port 11434.
-```
+```text
 http://localhost:11434
 ```
 This will allow us to interact with Ollama Server through the Ollama App interface.
 
-<a href="/assets/images/2025-06-01-ollama-setting-1.jpeg"><img src="/assets/images/2025-06-01-ollama-setting-1.jpeg" width="250" alt=""></a>
-<a href="/assets/images/2025-06-01-ollama-setting-2.jpeg"><img src="/assets/images/2025-06-01-ollama-setting-2.jpeg" width="250" alt=""></a>
+<a href="/assets/images/2025-06-01-ollama-setting-1.jpeg"><img src="/assets/images/2025-06-01-ollama-setting-1.jpeg" width="250" alt="Ollama App home screen with an arrow pointing to the menu button"></a>
+<a href="/assets/images/2025-06-01-ollama-setting-2.jpeg"><img src="/assets/images/2025-06-01-ollama-setting-2.jpeg" width="250" alt="Ollama App settings with the host set to http://localhost:11434 and marked as valid"></a>
 
 The ollama app allows the user to interact with the selected model and allows for new LLM to be downloaded from the Ollama library.
 
-<a href="/assets/images/2025-06-01-ollama-LLM-download.gif"><img src="/assets/images/2025-06-01-ollama-LLM-download.gif" width="250" alt=""></a>
-<a href="/assets/images/2025-06-01-Termux-memory.jpg"><img src="/assets/images/2025-06-01-Termux-memory.jpg" width="250" alt=""></a>
-<a href="/assets/images/2025-06-01-ollama-App.gif"><img src="/assets/images/2025-06-01-ollama-App.gif" width="250" alt=""></a>
+<a href="/assets/images/2025-06-01-ollama-LLM-download.gif"><img src="/assets/images/2025-06-01-ollama-LLM-download.gif" width="250" alt="Animated screen recording of downloading a model in the Ollama App"></a>
+<a href="/assets/images/2025-06-01-Termux-memory.jpg"><img src="/assets/images/2025-06-01-Termux-memory.jpg" width="250" alt="Termux log output with the total and available memory reported by the Ollama server circled"></a>
+<a href="/assets/images/2025-06-01-ollama-App.gif"><img src="/assets/images/2025-06-01-ollama-App.gif" width="250" alt="Animated screen recording of chatting with a local model in the Ollama App"></a>
 
 With Termux running and nothing else, the phone has about 4.5 Gigs of RAM free. I have tested with some smaller LLM from Ollama Library. There is some latency in the reply, but still pretty good for a phone.
 

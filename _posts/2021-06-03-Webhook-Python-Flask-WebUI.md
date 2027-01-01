@@ -1,14 +1,21 @@
 ---
 title: "Python Flask Webhook Receiver with WebUI"
+featureimage: /assets/images/2021-06-03-WebUI.png
 tags:
-  - Python
-  - Flask
-  - Curl
-  - Webhook
+  - network-automation
+  - webhook
+  - flask
+  - python
   - bootstrap
+series: ["Flask Webhook Receiver"]
+series_order: 2
 description: "Reading raw webhook JSON in a log file gets old fast. Add a Bootstrap web page to the Flask receiver so you can watch notifications arrive and download them with one click."
 categories: posts
 ---
+{{< alert "circle-info" >}}
+**Written in 2021.** Library versions and the Cisco DNA Center (now Catalyst Center) screens may have changed since.
+{{< /alert >}}
+
 Taking the Python Flask Webhook Receiver to the next level, but still exploring the power of Flask. We are using Flask to display the content of the json file, which we used to store all the webhook we received. We will use and discuss a technique of building HTML called Bootstrap.
 
 To follow along, the files are available here. {{< button href="https://github.com/Peter-Nhan/Flask_webhook_receiver" target="_blank" >}}Github{{< /button >}}
@@ -26,7 +33,7 @@ After kicking off the flask_rx_web_view.py, I can browse to https://10.66.69.22:
 
 The top of the web page has a navigation bar, that has options to allow you to manually refreshed the page and a button to download the json file. These were added by "bootstrapping" the HTML in the template folder. More details below.
 
-[![](/assets/images/2021-06-03_Auto_Refresh_animated.gif)](/assets/images/2021-06-03_Auto_Refresh_animated.gif)
+[![Animated screenshot of the Python Flask Webhook page with Refresh Page and Download buttons, refreshing to show new notifications](/assets/images/2021-06-03_Auto_Refresh_animated.gif)](/assets/images/2021-06-03_Auto_Refresh_animated.gif)
 
 ```bash
 $ python3 flask_rx_web_view.py

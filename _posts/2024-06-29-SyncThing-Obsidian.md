@@ -2,11 +2,10 @@
 title: "SyncThing to sync my Obsidian folders across different platforms"
 featureimage: /assets/images/2024-06-29-MacBook.png
 tags:
-  - Docker
-  - Sync
-  - SyncThing
-  - Obsidian
-  - Compose
+  - syncthing
+  - obsidian
+  - docker
+  - self-hosted
   - backup
 description: "Want your Obsidian notes on every device without handing them to a cloud provider? Sync one vault across Android, Mac and Linux with Syncthing, with simple file versioning to undo mistakes."
 categories: posts
@@ -41,7 +40,7 @@ On the train, I usually use my mobile as a hot spot when I work on the laptop. A
 
 The train use case could be easily extended to anywhere outside of the home, like the work place, public library etc..
 
-[![](/assets/images/2024-06-29-SyncThing_Infra.gif)](/assets/images/2024-06-29-SyncThing_Infra.gif)
+[![Animated diagram of how Syncthing syncs Obsidian folders between devices](/assets/images/2024-06-29-SyncThing_Infra.gif)](/assets/images/2024-06-29-SyncThing_Infra.gif)
 
 ***
 ### Components used
@@ -102,7 +101,7 @@ d8d0e7d021b6   syncthing/syncthing     "/bin/entrypoint.sh …"   14 minutes ago
 
 * The SyncThing for Linux and Mac Book both needs to have a local GUI username and password set.
 
-[![](/assets/images/2024-06-29-Warning.png)](/assets/images/2024-06-29-Warning.png)
+[![Syncthing warnings that the admin interface has no GUI username and password set](/assets/images/2024-06-29-Warning.png)](/assets/images/2024-06-29-Warning.png)
 
 * Change the web GUI to use HTTPS instead of HTTP - in the drop down menu [Actions -> GUI]
 * For my Obsidian folder, I use "Simple File Versioning" for [File Versioning](https://docs.syncthing.net/v1.27.7/users/versioning)
@@ -122,9 +121,9 @@ Below is a configuration layout of my Linux Server (Mikasa) and Intel Mac Book. 
 <i class="fas fa-regular fa-star fa-2x fa-spin"></i> 
 Please Note: Images below has some sections pixelated deliberately
 
-[![](/assets/images/2024-06-29-MacBook.png)](/assets/images/2024-06-29-MacBook.png)
+[![Syncthing on the Intel MacBook showing the obsidian-sync folder shared with Mikasa, S9_Tablet and SamsungS22](/assets/images/2024-06-29-MacBook.png)](/assets/images/2024-06-29-MacBook.png)
 
-[![](/assets/images/2024-06-29-Mikasa.png)](/assets/images/2024-06-29-Mikasa.png)
+[![Syncthing on the Mikasa Linux server showing the obsidian-sync folder shared with Intel_MacBook, S9_Tablet and SamsungS22](/assets/images/2024-06-29-Mikasa.png)](/assets/images/2024-06-29-Mikasa.png)
 
 ### Screenshots from Train Use Case.
 In the Train Use Case - the mobile phone is providing wifi Hot Spot coverage for the laptop.
@@ -133,19 +132,19 @@ Below is a screen shot from SyncThing on the phone of the laptop. Note the IP ad
 * IP address is from DHCP subnet that the phone provides to the laptop, while on the tethered Wifi connection.
 * Connection Type is using TCP LAN to sync between phone and Laptop.
 
-<a href="/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png"><img src="/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png" width="300" alt=""></a>
+<a href="/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png"><img src="/assets/images/2024-06-29-Mobile_TetherViewOfLaptop.png" width="300" alt="Syncthing on the phone showing the laptop's IP address and TCP LAN connection type"></a>
 
 Below is a screen shot from SyncThing on the Laptop of the phone.
 * IP address is the phone IP address on the tethered Wifi connection.
 * Connection Type is using TCP LAN to sync between phone and Laptop.
 
-[![](/assets/images/2024-06-29-Laptop_Mobile.png)](/assets/images/2024-06-29-Laptop_Mobile.png)
+[![Syncthing on the laptop showing the phone's IP address and TCP LAN connection type](/assets/images/2024-06-29-Laptop_Mobile.png)](/assets/images/2024-06-29-Laptop_Mobile.png)
 
 Below is a screen shot from SyncThing on the Laptop of Mikasa (Linux Server).
 * To reach Mikasa (Linux Server) - the IP address is picked up from the Global discovery Service that SyncThing provides.
 * Connection Type is using QUIC WAN to sync between Mikasa (Linxu Server) and Laptop. To reach Mikasa, the laptop would need to NAT out the phone's Hot Spot, and traverse over the Internet to a dynamically assigned IP address that is provided by my Service Provider.
 
-[![](/assets/images/2024-06-29-Laptop_Mikasa.png)](/assets/images/2024-06-29-Laptop_Mikasa.png)
+[![Syncthing on the laptop showing the Mikasa Linux server reached over a QUIC WAN connection](/assets/images/2024-06-29-Laptop_Mikasa.png)](/assets/images/2024-06-29-Laptop_Mikasa.png)
 
 ***
 

@@ -2,10 +2,15 @@
 title: "RAG + Embedding with AnythingLLM and Ollama"
 featureimage: /assets/images/2024-07-23-Check.jpg
 tags:
-  - Docker
-  - Ollama
+  - ollama
   - llm
+  - ai
+  - rag
   - anythingllm
+  - docker
+  - self-hosted
+series: ["Running LLMs Locally with Ollama"]
+series_order: 2
 description: "What if you could chat with your own documents without uploading them to the cloud? Add RAG to a local LLM with Ollama and AnythingLLM, and see how well it answers."
 categories: posts
 ---
@@ -110,7 +115,7 @@ services:
 
 My directory structure in the folder where docker compose exist. Create these folders before starting the 'docker compose' commands.
 
-```
+```text
 ❯ tree -L 2 -d
 .
 ├── anythingllm_data
@@ -127,25 +132,25 @@ Once the containers are up, you can browse to the AnythingLLM on port 3001 - exa
 Open your browser and check you can get to Anything LLM, then on the bottom left, navigate to the "Open settings" button.
 Check the AI Provider section for LLM that Ollama is selected and that the "Ollama Model" drop down has a list of LLM pull down already on Ollama.
 
-[![](/assets/images/2024-07-23-Check.jpg)](/assets/images/2024-07-23-Check.jpg)
+[![AnythingLLM AI provider settings with Ollama selected and a list of available models](/assets/images/2024-07-23-Check.jpg)](/assets/images/2024-07-23-Check.jpg)
 
 Then navigate to Embedder and check that you have 'nomic-embed-text' selected. If not use Web-Ui to download it or Ollama to pull it down.
 We will use nomic-embed-text model to embed our document.
 
-[![](/assets/images/2024-07-23-Embedder.jpg)](/assets/images/2024-07-23-Embedder.jpg)
+[![AnythingLLM embedding preference set to the nomic-embed-text model](/assets/images/2024-07-23-Embedder.jpg)](/assets/images/2024-07-23-Embedder.jpg)
 
 Next checked that we are using 'LanceDB' as a Vector database.
 
-[![](/assets/images/2024-07-23-Vector.png)](/assets/images/2024-07-23-Vector.png)
+[![AnythingLLM vector database setting with LanceDB selected](/assets/images/2024-07-23-Vector.png)](/assets/images/2024-07-23-Vector.png)
 
 Then head back out to the main screen and create a 'New workspace' - I called mine "Trump"
 Then click on the upload button to embed a document.
 
-[![](/assets/images/2024-07-23-upload_doc.png)](/assets/images/2024-07-23-upload_doc.png)
+[![AnythingLLM workspace with the upload button for embedding a document](/assets/images/2024-07-23-upload_doc.png)](/assets/images/2024-07-23-upload_doc.png)
 
 I then uploaded a recent news article about Trump so that we can query it.
 
-[![](/assets/images/2024-07-23-document_select.png)](/assets/images/2024-07-23-document_select.png)
+[![AnythingLLM document manager with Trump.txt moved from My Documents into the workspace](/assets/images/2024-07-23-document_select.png)](/assets/images/2024-07-23-document_select.png)
 
 
 ### Testing the embedding.
@@ -156,11 +161,11 @@ Here are the workspace setting used.
 
 News article used was from [news.com.au](https://www.news.com.au/finance/work/leaders/us-election-live-updates-joe-biden-in-the-race-trump-rnc-speech/news-story/b340343f2947ee2242aa2127cbdc61f1)
 
-[![](/assets/images/2024-07-23-Q1.png)](/assets/images/2024-07-23-Q1.png)
+[![AnythingLLM answering "What happened to Trump in this news article?" with a summary and a citation of Trump.txt](/assets/images/2024-07-23-Q1.png)](/assets/images/2024-07-23-Q1.png)
 
-[![](/assets/images/2024-07-23-Q2.png)](/assets/images/2024-07-23-Q2.png)
+[![AnythingLLM answering "Who was called a Bad Ass?" from the uploaded article](/assets/images/2024-07-23-Q2.png)](/assets/images/2024-07-23-Q2.png)
 
-[![](/assets/images/2024-07-23-Q3.png)](/assets/images/2024-07-23-Q3.png)
+[![AnythingLLM replying that the article does not say how much Elon Musk pledged](/assets/images/2024-07-23-Q3.png)](/assets/images/2024-07-23-Q3.png)
 
 The last question it got in-correct - Elon did "pledged $US45 million ($52 million) monthly to a Trump super PAC"
 

@@ -2,22 +2,26 @@
 title: "Cisco Live WLC Web Monitoring App"
 featureimage: /assets/images/2023-11-11_APs.jpg
 tags:
-  - WLC
-  - Python
-  - Flask
+  - network-automation
+  - wlc
+  - python
+  - flask
   - netmiko
-  - Gunicorn
-  - NGINX
+  - docker
 description: "Checking a wireless rollout from a laptop doesn't work when you're walking the floor. At Cisco Live Melbourne 2023 I built a Flask app to track AP deployment and WLC health from a phone. Source code on GitHub."
 categories: posts
 ---
+{{< alert "circle-info" >}}
+**Written in 2023** for Cisco Live Melbourne. WLC commands and outputs depend on your controller software version.
+{{< /alert >}}
+
 During the recent Cisco Live Melbourne 2023. I was involved in the Cisco NOC (Network Operations) teams. We were tasked to bring our own (bump in) Cisco Networking infrastructure to the MCEC (Melbourne Convention and Exhibition Centre).
 
 We needed a tool to help track AP deployment from our phones, rather than connecting from our laptop to the WLC to check progress and perform health checks.
 
 In this blog, I will discuss the tool I had built to help us track Access Points deployment, and monitor the health of Wireless LAN controller. The Flask App can be easily adapted for other purposes, as it present the information in a web page format.
 
-[![](/assets/images/2023-11-11_APs.jpg)](/assets/images/2023-11-11_APs.jpg)
+[![Rows of access points mounted on tall poles on the Cisco Live Melbourne 2023 show floor](/assets/images/2023-11-11_APs.jpg)](/assets/images/2023-11-11_APs.jpg)
 
 ***
 ### Items used
@@ -30,7 +34,7 @@ We then nicely package it all together with two docker containers:
 * Gunicorn container - has Gunicorn with the Flask App. Exposes TCP/8081 
 * NGINX container - providing reverse proxy for the Gunicorn container. Exposes TCP/8088 externally and maps it to port TCP/80 internally in the container.
 
-[![](/assets/images/2023-11-11-Docker-HighLevel.png)](/assets/images/2023-11-11-Docker-HighLevel.png)
+[![Diagram of an NGINX container proxying to a Gunicorn container running the Flask WSGI app, which connects to the Cisco WLC over SSH TCP/22](/assets/images/2023-11-11-Docker-HighLevel.png)](/assets/images/2023-11-11-Docker-HighLevel.png)
 
 
 Most of the work is done within the Flask WSGI App by establishing an SSH session to the WLC using Netmiko Library. Depending on the web query, it would proceed to collect and parse the following command outputs:
@@ -41,11 +45,11 @@ Most of the work is done within the Flask WSGI App by establishing an SSH sessio
 <i class="fas fa-regular fa-star fa-2x fa-spin"></i> 
 Please Note: Images below has their AP name, IP address, and Mac address pixelated.
 
-[![](/assets/images/2023-11-11-index.jpg)](/assets/images/2023-11-11-index.jpg)
+[![Cisco Live NOC Team index page listing links to the show ap summary views and their descriptions](/assets/images/2023-11-11-index.jpg)](/assets/images/2023-11-11-index.jpg)
 
 Some screenshots from mobile device in landscape and portrait mode.
-[![](/assets/images/2023-11-11-AP-Summary.jpg)](/assets/images/2023-11-11-AP-Summary.jpg)
-<a href="/assets/images/2023-11-11-AP-Most-Clients.jpg"><img src="/assets/images/2023-11-11-AP-Most-Clients.jpg" width="40%" alt=""></a>
+[![Phone screenshot in landscape of the show ap summary page with the AP count of 267 and a 300 second auto-refresh badge](/assets/images/2023-11-11-AP-Summary.jpg)](/assets/images/2023-11-11-AP-Summary.jpg)
+<a href="/assets/images/2023-11-11-AP-Most-Clients.jpg"><img src="/assets/images/2023-11-11-AP-Most-Clients.jpg" width="40%" alt="Phone screenshot in portrait of the AP with most clients page, listing APs by client count and data usage"></a>
 
 Before we begin to break down the code - you can grab a copy from  {{< button href="https://github.com/Peter-Nhan/CiscoLive_WLC_Flask" target="_blank" >}}GitHub - CiscoLive_WLC_Flask{{< /button >}} <br>
 
@@ -334,7 +338,7 @@ Creating nginx-app                 ... done
 
 <i class="fas fa-regular fa-star fa-2x fa-spin"></i> If you made changes to the app.py file after you kick off the docker-compose, and want to utilise the change. Then do the following to stop the containers and clean up the image before starting the containers again.
 
-```
+```bash
 > docker-compose down --rmi all
 Stopping flask-gunicorn-python-app ... done
 Stopping nginx-app                 ... done

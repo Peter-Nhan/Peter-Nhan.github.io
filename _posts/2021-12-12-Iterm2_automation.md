@@ -2,25 +2,26 @@
 title: "Automate connecting to devices via Iterm2"
 featureimage: /assets/images/2021-12-12_Iterm_menu.png
 tags:
-  - Python
+  - network-automation
   - iterm2
-  - scripting
-  - console
+  - python
   - ssh
   - telnet
-  - automate
   - lab
-  - session
 description: Use a Python script and a CSV file to open all your SSH and telnet lab sessions in iTerm2 at once, each in its own tab with a badge and colour.
 categories: posts
 ---
+{{< alert "circle-info" >}}
+**Written in 2021.** iTerm2 menus and the Python runtime version may have changed since.
+{{< /alert >}}
+
 If you are like me and love to use Iterm2 but hate repeatedly spinning multiple session in individual tabs and setting the badge for each every time manually.
 And you do not want to setup profile for each session. 
 Then here is something that might help you - I have multiple individual python3 scripts in Iterm2. I would execute a particular script and that would spin up all the sessions that I need for the type of sessions/environment I need at the time.
 
 Here is an animated gif to demonstrate what I mean.
 
-[![](/assets/images/2021-12-12_Iterm2_automate.gif)](/assets/images/2021-12-12_Iterm2_automate.gif)
+[![Animated demo of iTerm2 opening several device sessions in separate tabs](/assets/images/2021-12-12_Iterm2_automate.gif)](/assets/images/2021-12-12_Iterm2_automate.gif)
 
 To follow along, the files are available here. {{< button href="https://github.com/Peter-Nhan/Iterm2_Automate_sessions" target="_blank" >}}Github{{< /button >}}
 
@@ -111,13 +112,13 @@ WLC C9800-2,telnet 192.168.1.3
 If you never have never used Iterm2 and the python automation feature. You may have to install Iterm2 Python runtime (100MB+).
 To trigger to the automatic installation. Scripts -> Manage -> New Python Script as shown below:
 
-[![](/assets/images/2021-12-12_Iterm_menu.png)](/assets/images/2021-12-12_Iterm_menu.png)
+[![iTerm2 Scripts, Manage menu with the New Python Script option highlighted](/assets/images/2021-12-12_Iterm_menu.png)](/assets/images/2021-12-12_Iterm_menu.png)
 
-[![](/assets/images/2021-12-12_InstallPythonRuntime.png)](/assets/images/2021-12-12_InstallPythonRuntime.png)
+[![iTerm2 dialog asking to download the Python Runtime (about 136 MB)](/assets/images/2021-12-12_InstallPythonRuntime.png)](/assets/images/2021-12-12_InstallPythonRuntime.png)
 
 Open the folder in finder where all the python scripts should exist - place your python scripts and csv files here.
 
-[![](/assets/images/2021-12-12_RevealScriptsInFinder.png)](/assets/images/2021-12-12_RevealScriptsInFinder.png)
+[![iTerm2 Scripts, Manage menu with the Reveal Scripts in Finder option highlighted](/assets/images/2021-12-12_RevealScriptsInFinder.png)](/assets/images/2021-12-12_RevealScriptsInFinder.png)
 
 ***
 ### Summary

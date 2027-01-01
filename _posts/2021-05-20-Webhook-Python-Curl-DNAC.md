@@ -2,14 +2,21 @@
 title: "Python Flask Webhook Receiver"
 featureimage: /assets/images/2021-05-20_Curl_test_webhook.png
 tags:
-  - DNAC
-  - Python
-  - Flask
-  - Curl
-  - Webhook
+  - network-automation
+  - dnac
+  - webhook
+  - flask
+  - python
+  - curl
+series: ["Flask Webhook Receiver"]
+series_order: 1
 description: "Ever wondered what actually arrives when Cisco DNA Center fires a webhook? Build a Flask receiver with HTTPS and authentication, then test it with curl, Python and DNAC. Source code on GitHub."
 categories: posts
 ---
+{{< alert "circle-info" >}}
+**Written in 2021.** Cisco DNA Center has since been renamed Catalyst Center, so menus and screenshots may differ from your version.
+{{< /alert >}}
+
 Exploring the power of Python Flask. We will use Flask to act as a Webhook Receive and we will test firing webhooks notification at it via curl, python code and Cisco DNAC. 
 Webhooks (Reverse API) is a way to send notification from one application to another application. 
 
@@ -89,13 +96,21 @@ if __name__ == '__main__':
 ### Test methodology
 We will use three different method to test the Python Flask Webhook receiver 
 
-1. Curl command to test fire a webhook subscription at the receiver, 
-2. Use another Python code - *test_webhook.py* using the request.post fire the request
-3. On the Cisco DNAC, you can subscribe to many different types of event notifications and add external destination receiver to send these notifications to. Configure DNAC with the details of the webhook receiver and we can test fire from there.
+{{< steps >}}
+{{< step number="1" title="Curl" >}}
+Use a curl command to test fire a webhook subscription at the receiver.
+{{< /step >}}
+{{< step number="2" title="test_webhook.py" >}}
+Use another Python code - *test_webhook.py* using the request.post to fire the request.
+{{< /step >}}
+{{< step number="3" title="Cisco DNAC" >}}
+On the Cisco DNAC, you can subscribe to many different types of event notifications and add external destination receiver to send these notifications to. Configure DNAC with the details of the webhook receiver and we can test fire from there.
+{{< /step >}}
+{{< /steps >}}
 
-[![](/assets/images/2021-05-20_Curl_test_webhook.png)](/assets/images/2021-05-20_Curl_test_webhook.png)
+[![Diagram of a MacBook sending webhooks with curl and test_webhook.py to the Flask webhook receiver on Ubuntu](/assets/images/2021-05-20_Curl_test_webhook.png)](/assets/images/2021-05-20_Curl_test_webhook.png)
 
-[![](/assets/images/2021-05-20_DNAC_Webhook.png)](/assets/images/2021-05-20_DNAC_Webhook.png)
+[![Diagram of Cisco DNAC sending webhook notifications to the Flask webhook receiver on Ubuntu](/assets/images/2021-05-20_DNAC_Webhook.png)](/assets/images/2021-05-20_DNAC_Webhook.png)
 
 > [!IMPORTANT]
 > Modify *config.py* to change the IP address in WEBHOOK_URL and TCP port to match your environment. Specify the IP address of the device running the Flask Python code. <br><br>
@@ -224,11 +239,11 @@ Payload:
 ***
 ### Firing a test from *Cisco DNAC*
 Add the webhook destination in DNAC
-[![](/assets/images/2021-05-20_destination.jpg)](/assets/images/2021-05-20_destination.jpg)
+[![Cisco DNA Center System Settings, External Services, Destinations page with the Webhook tab and the Add option](/assets/images/2021-05-20_destination.jpg)](/assets/images/2021-05-20_destination.jpg)
 
 Add the credential of the webhook. 
 
-[![](/assets/images/2021-05-20_webhook.jpg)](/assets/images/2021-05-20_webhook.jpg)
+[![Cisco DNA Center Edit Webhook panel with the receiver URL, POST method and Basic authentication header](/assets/images/2021-05-20_webhook.jpg)](/assets/images/2021-05-20_webhook.jpg)
 
 > [!IMPORTANT]
 > Note the Authorization headers is a Base64 encoding of username:password. If you need help with the Base64 encoding - I have included *userpass_base64.py* to help.
@@ -244,7 +259,7 @@ Authorization Header value: Basic dXNlcm5hbWU6cGFzc3dvcmQ=
 ```
 
 Subscribe to a notification and "Try it"
-[![](/assets/images/2021-05-20_tryit.jpg)](/assets/images/2021-05-20_tryit.jpg)
+[![Cisco DNA Center Interface Flapping event with an active REST subscription and the Try it button](/assets/images/2021-05-20_tryit.jpg)](/assets/images/2021-05-20_tryit.jpg)
 
 > Meanwhile, on the Ubuntu VM it was running *flask_rx.py*. It received the notification from Cisco DNAC - Note the payload is displayed.
 

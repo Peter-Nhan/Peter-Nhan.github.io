@@ -2,6 +2,7 @@
 title: "Network-as-Code for Cisco ISE: YAML in, Policy Out with OpenTofu"
 featureimage: /assets/images/2026-12-10-NaC-ISE-ERS.png
 tags:
+  - network-automation
   - ise
   - network-as-code
   - opentofu
@@ -43,18 +44,26 @@ Here is a quick outline:
 - **Cisco ISE** — v3.5.0.527 Patch 4 - lab instance with ERS / OpenAPI enabled.
 
 
-[![](/assets/images/2026-12-10-NaC-ISE-ERS.png)](/assets/images/2026-12-10-NaC-ISE-ERS.png)
+[![ISE Administration, System, API Settings page with ERS (Read/Write) enabled and CSRF check disabled](/assets/images/2026-12-10-NaC-ISE-ERS.png)](/assets/images/2026-12-10-NaC-ISE-ERS.png)
 
 ### The big picture
 Before looking at any YAML, here is the flow from files on my laptop to configuration in ISE.
 
-[![](/assets/images/2026-12-10-NaC-ISE-Overview.png)](/assets/images/2026-12-10-NaC-ISE-Overview.png)
+[![Workflow diagram: YAML files are read by main.tf and the nac-ise module, OpenTofu plans and applies through the CiscoDevNet ISE provider, which calls ISE over ERS and OpenAPI](/assets/images/2026-12-10-NaC-ISE-Overview.png)](/assets/images/2026-12-10-NaC-ISE-Overview.png)
 
 The workflow is the same as any infrastructure-as-code project:
 
-1. **Write** the desired state in YAML.
-2. **Plan** — OpenTofu compares the YAML with the state file and ISE, and shows what will be created, changed or destroyed.
-3. **Apply** — the provider pushes the changes to ISE through its APIs.
+{{< steps >}}
+{{< step number="1" title="Write" >}}
+Describe the desired state in YAML.
+{{< /step >}}
+{{< step number="2" title="Plan" >}}
+OpenTofu compares the YAML with the state file and ISE, and shows what will be created, changed or destroyed.
+{{< /step >}}
+{{< step number="3" title="Apply" >}}
+The provider pushes the changes to ISE through its APIs.
+{{< /step >}}
+{{< /steps >}}
 
 ### Code break down (main.tf)
 This is the entire "program". Everything else is data.
@@ -120,7 +129,7 @@ export ISE_PASSWORD='<YOUR_ISE_ADMIN_PASSWORD>'
 
 Since the YAML *is* the configuration, a good editor saves a lot of time. I use the [YAML extension by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) from the VS Code Marketplace. Install it from the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`), search for **YAML**, and pick the one published by **Red Hat**.
 
-[![](/assets/images/2026-12-10-vscode-yaml-extension.png)](/assets/images/2026-12-10-vscode-yaml-extension.png)
+[![Red Hat YAML extension page in the VS Code Extensions marketplace](/assets/images/2026-12-10-vscode-yaml-extension.png)](/assets/images/2026-12-10-vscode-yaml-extension.png)
 
 <!-- SCREENSHOT PLACEHOLDER — VS Code Extensions view showing "YAML" by Red Hat (redhat.vscode-yaml) installed -->
 
@@ -132,11 +141,11 @@ What it gives you for these files:
 - **Formatting.** Format Document (`Shift+Alt+F` / `Shift+Option+F`) keeps indentation consistent.
 - **Hover and auto-completion.** If you associate a JSON schema with the files, the extension adds completion and hover help. Without one, it still validates plain YAML structure.
 
-[![](/assets/images/2026-12-10-vscode-off-hover.png)](/assets/images/2026-12-10-vscode-off-hover.png)
+[![VS Code editing trust_sec.nac.yaml with the schema applied and no hover help shown](/assets/images/2026-12-10-vscode-off-hover.png)](/assets/images/2026-12-10-vscode-off-hover.png)
 
 On hover, it reveals the documentation and available options for the YAML key under the cursor, and it highlights the required elements.
 
-[![](/assets/images/2026-12-10-vscode-on-hover.png)](/assets/images/2026-12-10-vscode-on-hover.png)
+[![VS Code hover help for security_groups listing its name, description, propagate_to_apic and value elements](/assets/images/2026-12-10-vscode-on-hover.png)](/assets/images/2026-12-10-vscode-on-hover.png)
 
 > **Tip:** the extension checks YAML syntax, not whether the values make sense to ISE. A misspelled group name is still valid YAML, so it will only fail when OpenTofu runs `tofu plan`.
 
@@ -176,9 +185,9 @@ This file defines the **building blocks of identity**:
 - groups for users, 
 - and internal users.
 
-[![](/assets/images/2026-12-10-yaml-identity-PCI.png)](/assets/images/2026-12-10-yaml-identity-PCI.png)
+[![ISE Endpoint Identity Group PCI_Servers in Administration, Identity Management, Groups](/assets/images/2026-12-10-yaml-identity-PCI.png)](/assets/images/2026-12-10-yaml-identity-PCI.png)
 
-[![](/assets/images/2026-12-10-yaml-identity-groups.png)](/assets/images/2026-12-10-yaml-identity-groups.png)
+[![ISE User Identity Group Faculty with its member users, created from the YAML](/assets/images/2026-12-10-yaml-identity-groups.png)](/assets/images/2026-12-10-yaml-identity-groups.png)
 
 ```yaml {linenos=table}
 ise:
@@ -228,9 +237,9 @@ Then the internal users:
 
 Compare the screenshot with the VS Code YAML extension highlighting the internal users section, with all the possible elements expanded.
 
-[![](/assets/images/2026-12-10-yaml-identity-users.png)](/assets/images/2026-12-10-yaml-identity-users.png)
+[![ISE internal user fiona in Administration, Identity Management, Identities, created from the YAML](/assets/images/2026-12-10-yaml-identity-users.png)](/assets/images/2026-12-10-yaml-identity-users.png)
 
-[![](/assets/images/2026-12-10-yaml-identity-users-hover.png)](/assets/images/2026-12-10-yaml-identity-users-hover.png)
+[![VS Code hover help for internal_users listing all its possible elements](/assets/images/2026-12-10-yaml-identity-users-hover.png)](/assets/images/2026-12-10-yaml-identity-users-hover.png)
 
 ### Code break down (trust_sec.nac.yaml)
 
@@ -251,7 +260,7 @@ ise:
         value: 17
 ```
 
-[![](/assets/images/2026-12-10-yaml-trustsec.png)](/assets/images/2026-12-10-yaml-trustsec.png)
+[![ISE Work Centers, TrustSec security groups list including SGT_Faculty (16) and SGT_Student (17)](/assets/images/2026-12-10-yaml-trustsec.png)](/assets/images/2026-12-10-yaml-trustsec.png)
 
 **security_groups** — the Security Group Tags (SGTs). **name** is what other files reference; **value** is the actual tag number carried in the SGT field of the packet (16 and 17 here). Pin the value explicitly: SGTs are enforced by number in the fabric, so you want them to be predictable and the same on every rebuild.
 
@@ -281,9 +290,9 @@ ise:
               value: EntWireless
 ```
 
-[![](/assets/images/2026-12-10-ise-authz-profiles.png)](/assets/images/2026-12-10-ise-authz-profiles.png)
+[![ISE Standard Authorization Profiles list including EntWireless, GuestNet, Infra and Prod](/assets/images/2026-12-10-ise-authz-profiles.png)](/assets/images/2026-12-10-ise-authz-profiles.png)
 
-[![](/assets/images/2026-12-10-ise-authz-profiles-1.png)](/assets/images/2026-12-10-ise-authz-profiles-1.png)
+[![ISE authorization profile Prod with access type ACCESS_ACCEPT and the VLAN set to Prod](/assets/images/2026-12-10-ise-authz-profiles-1.png)](/assets/images/2026-12-10-ise-authz-profiles-1.png)
 
 An authorization profile is "what ISE sends back to the switch or controller when it says yes". 
 Four profiles:
@@ -301,7 +310,7 @@ Four profiles:
 
 Below is a screenshot of the VS code hover view of the authorization profile with the YAML elements highlighted.
 
-[![](/assets/images/2026-12-10-vscode-authz_profile-hover.png)](/assets/images/2026-12-10-vscode-authz_profile-hover.png)
+[![VS Code hover help for authorization_profiles listing its possible elements](/assets/images/2026-12-10-vscode-authz_profile-hover.png)](/assets/images/2026-12-10-vscode-authz_profile-hover.png)
 
 
 #### Part B: the policy set and authorization rules
@@ -334,9 +343,9 @@ Below is a screenshot of the VS code hover view of the authorization profile wit
                   attribute_value: User Identity Groups:Student
 ```
 
-[![](/assets/images/2026-12-10-yaml-authz-rule.png)](/assets/images/2026-12-10-yaml-authz-rule.png)
+[![ISE Policy Sets, Default policy set with authorization rules mapping identity groups to profiles and security groups](/assets/images/2026-12-10-yaml-authz-rule.png)](/assets/images/2026-12-10-yaml-authz-rule.png)
 
-[![](/assets/images/2026-12-10-yaml-authz-rule1.png)](/assets/images/2026-12-10-yaml-authz-rule1.png)
+[![ISE Conditions Studio with Wired_802.1X and IdentityGroup Name equals User Identity Groups:Student](/assets/images/2026-12-10-yaml-authz-rule1.png)](/assets/images/2026-12-10-yaml-authz-rule1.png)
 
 This single rule is where **all three files meet**. Read it as a sentence:
 
@@ -373,15 +382,15 @@ ise:
         password: Cisco!123
 ```
 
-[![](/assets/images/2026-12-10-ise-system.png)](/assets/images/2026-12-10-ise-system.png)
+[![ISE repository Pod_FTP configured with the ftp protocol, server name, path and user name](/assets/images/2026-12-10-ise-system.png)](/assets/images/2026-12-10-ise-system.png)
 
 VS Code YAML extension highlighting the repository and protocol section, with all the possible elements expanded.
-[![](/assets/images/2026-12-10-vscode-repo.png)](/assets/images/2026-12-10-vscode-repo.png)
-[![](/assets/images/2026-12-10-vscode-repo-protocol.png)](/assets/images/2026-12-10-vscode-repo-protocol.png)
+[![VS Code hover help for repositories listing name, protocol, path and other elements](/assets/images/2026-12-10-vscode-repo.png)](/assets/images/2026-12-10-vscode-repo.png)
+[![VS Code hover help for the repository protocol with allowed values such as FTP, HTTPS, NFS and SFTP](/assets/images/2026-12-10-vscode-repo-protocol.png)](/assets/images/2026-12-10-vscode-repo-protocol.png)
 
 ### Linking all the YAML files together visually
 
-[![](/assets/images/2026-12-10-yaml-linking.png)](/assets/images/2026-12-10-yaml-linking.png)
+[![YAML link map showing identity, network access, TrustSec and system files referencing each other by name](/assets/images/2026-12-10-yaml-linking.png)](/assets/images/2026-12-10-yaml-linking.png)
 
 ### Running it
 
@@ -393,28 +402,31 @@ tofu plan      # shows what will change in ISE
 tofu apply     # pushes it
 ```
 
-#### tofu init
+{{< steps >}}
+{{< step number="1" title="`tofu init`" >}}
+Downloads the providers and the nac-ise module.
 
-[![](/assets/images/2026-12-10-tofu-init.png)](/assets/images/2026-12-10-tofu-init.png)
+[![Terminal output of tofu init downloading the nac-ise module and installing the providers](/assets/images/2026-12-10-tofu-init.png)](/assets/images/2026-12-10-tofu-init.png)
+{{< /step >}}
+{{< step number="2" title="`tofu plan`" >}}
+Shows what will change in ISE. Output was too long to fit in a single screenshot, so it's split into top section.
 
-#### tofu plan
-
-Output was too long to fit in a single screenshot, so it's split into top section.
-
-[![](/assets/images/2026-12-10-tofu-plan-top.png)](/assets/images/2026-12-10-tofu-plan-top.png)
-
-and bottom section.
-
-[![](/assets/images/2026-12-10-tofu-plan-bottom.png)](/assets/images/2026-12-10-tofu-plan-bottom.png)
-
-#### tofu apply
-
-Output was too long to fit in a single screenshot, so it's split into top sections.
-[![](/assets/images/2026-12-10-tofu-apply-top.png)](/assets/images/2026-12-10-tofu-apply-top.png)
+[![Top of the tofu plan output showing data reads and the EntWireless authorization profile to be created](/assets/images/2026-12-10-tofu-plan-top.png)](/assets/images/2026-12-10-tofu-plan-top.png)
 
 and bottom section.
 
-[![](/assets/images/2026-12-10-tofu-apply-bottom.png)](/assets/images/2026-12-10-tofu-apply-bottom.png)
+[![Bottom of the tofu plan output ending with Plan: 31 to add, 0 to change, 0 to destroy](/assets/images/2026-12-10-tofu-plan-bottom.png)](/assets/images/2026-12-10-tofu-plan-bottom.png)
+{{< /step >}}
+{{< step number="3" title="`tofu apply`" >}}
+Pushes the changes to ISE. Output was too long to fit in a single screenshot, so it's split into top section.
+
+[![Top of the tofu apply output listing the actions OpenTofu will perform](/assets/images/2026-12-10-tofu-apply-top.png)](/assets/images/2026-12-10-tofu-apply-top.png)
+
+and bottom section.
+
+[![Bottom of the tofu apply output as resources are created, ending with the apply complete summary](/assets/images/2026-12-10-tofu-apply-bottom.png)](/assets/images/2026-12-10-tofu-apply-bottom.png)
+{{< /step >}}
+{{< /steps >}}
 
 ### Lessons learned
 
@@ -428,9 +440,17 @@ and bottom section.
 ### Summary
 The nac-ise module turns Cisco ISE configuration into a small set of readable YAML files. The workflow is simple:
 
-1. **Describe** identity, TrustSec and policy in YAML — one branch per area of ISE.
-2. **Link** them by name: users → groups, rules → profiles, rules → SGTs.
-3. **Plan and apply** with OpenTofu — only the difference is pushed to ISE.
+{{< steps >}}
+{{< step number="1" title="Describe" >}}
+Identity, TrustSec and policy in YAML — one branch per area of ISE.
+{{< /step >}}
+{{< step number="2" title="Link" >}}
+Them by name: users → groups, rules → profiles, rules → SGTs.
+{{< /step >}}
+{{< step number="3" title="Plan and apply" >}}
+With OpenTofu — only the difference is pushed to ISE.
+{{< /step >}}
+{{< /steps >}}
 
 A huge thanks to the [Network-as-Code](https://netascode.cisco.com/) team for the [nac-ise](https://github.com/netascode/terraform-ise-nac-ise) module and the CiscoDevNet team for the [ISE provider](https://github.com/CiscoDevNet/terraform-provider-ise).
 

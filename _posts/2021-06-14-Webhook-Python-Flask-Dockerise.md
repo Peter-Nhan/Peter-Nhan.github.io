@@ -2,14 +2,20 @@
 title: "Dockerise the Flask Webhook Receiver"
 featureimage: /assets/images/2021-06-14-DockerBridgeNetwork.png
 tags:
-  - Python
-  - Flask
-  - Webhook
-  - Docker
-  - slim
+  - network-automation
+  - webhook
+  - flask
+  - python
+  - docker
+series: ["Flask Webhook Receiver"]
+series_order: 3
 description: "A webhook receiver that only runs on your laptop isn't much use. Package the Flask app into a small Docker image that is easy to rebuild whenever you change the code."
 categories: posts
 ---
+{{< alert "circle-info" >}}
+**Written in 2021.** Base image versions and sizes have changed, and the `docker-compose` (v1) command shown here is now `docker compose`.
+{{< /alert >}}
+
 We will now dockerise the Python Flask Webhook Receiver, that we built over the last two posts.
 
 Our requirements are quite straight-forward:
@@ -93,6 +99,8 @@ During the docker build python:slim and python:3.9.1 passed - no issues encounte
 While testing with Alpine, it failed to pip install "cryptography". Some python dependency are written in C and these needed to be compiled. Alpine based image has some of these "extra" things removed to make the base image size small. It is not worth the time to investigate and fix these issues.
 
 Below is a snippet of the failed docker build, when trying to use the alpine based image:
+{{< accordion >}}
+{{< accordionItem title="Failed docker build output (Alpine base image)" >}}
 ```bash
 $ sudo docker build -t docker-webhook-alpine:latest .
 Sending build context to Docker daemon   29.7kB
@@ -135,8 +143,12 @@ ERROR: Could not find a version that satisfies the requirement cryptography==3.4
 ERROR: No matching distribution found for cryptography==3.4.7
 
 ```
+{{< /accordionItem >}}
+{{< /accordion >}}
 
 Output when building with the slim base image:
+{{< accordion >}}
+{{< accordionItem title="Docker build output (slim base image)" >}}
 ```bash
 $ sudo docker build -t docker-webhook-slim:latest .
 Sending build context to Docker daemon  28.67kB
@@ -206,6 +218,8 @@ Removing intermediate container cfcd90b43557
 Successfully built b3e8c958a052
 Successfully tagged docker-webhook-slim:latest
 ```
+{{< /accordionItem >}}
+{{< /accordion >}}
 
 Based on these test, I am NOT going to use the Alpine based image, as it will need more work to make it usable.
 
@@ -282,6 +296,8 @@ Note that it show its IP address is 172.17.0.2. This is the IP address that Dock
 Also TCP port 5443 from 172.17.0.2 is mapped to the host TCP port 5443.
 To investigate further:
 
+{{< accordion >}}
+{{< accordionItem title="docker inspect output" >}}
 ```bash
 $ sudo docker inspect Webhook-App | grep -A 50 NetworkSetting
         "NetworkSettings": {
@@ -330,8 +346,10 @@ $ sudo docker inspect Webhook-App | grep -A 50 NetworkSetting
     }
 ]
 ```
+{{< /accordionItem >}}
+{{< /accordion >}}
 
-[![](/assets/images/2021-06-14-DockerBridgeNetwork.png)](/assets/images/2021-06-14-DockerBridgeNetwork.png)
+[![Diagram of the Webhook-App container on the docker0 bridge, with host port 5443 mapped to container port 5443 and reached from a MacBook](/assets/images/2021-06-14-DockerBridgeNetwork.png)](/assets/images/2021-06-14-DockerBridgeNetwork.png)
 
 > [!TIP]
 > Previous "docker run" leaves you attached to the container. To run the container detached or headless mode use the "-d" option. <br>
@@ -387,6 +405,8 @@ To kick it off - make sure this command issue in the same folder as where docker
 > [!NOTE]
 > It created a new network called "webhook_default", and with a new IP address range - 172.18.0.2
 
+{{< accordion >}}
+{{< accordionItem title="docker-compose up output" >}}
 ```bash
 $ sudo docker-compose up
 Creating network "webhook_default" with the default driver
@@ -468,6 +488,8 @@ app_1  | 10.66.255.106 - - [14/Jun/2021 13:19:16] "GET /log HTTP/1.1" 200 -
 ^CGracefully stopping... (press Ctrl+C again to force)
 Stopping webhook_app_1 ... done
 ```
+{{< /accordionItem >}}
+{{< /accordion >}}
 
 In one command, it built the image and started the container.
 
@@ -503,6 +525,8 @@ $
 ```
 
 If you make changes to the python code or anything within the folder, and we want to update the docker image with the changes.  All you have to do is "docker-compose up --build". And it will rebuild the image, and start the container again. So cool !
+{{< accordion >}}
+{{< accordionItem title="docker-compose up --build output" >}}
 ```bash
 $ sudo docker-compose up --build -d
 Creating network "webhook_default" with the default driver
@@ -574,6 +598,8 @@ webhook_app   latest    e34029941778   About a minute ago   147MB
 python        slim      609da079b03a   2 weeks ago          115MB
 python        3.9.1     2a93c239d591   4 months ago         885MB
 ```
+{{< /accordionItem >}}
+{{< /accordion >}}
 Notice it left the previous built image behind (IMAGE ID = db6bc5a66104" - see above). No big deal - easily cleaned up manually with the "docker image rm db6bc5a66104" where db6bc5a66104 is the IMAGE ID.
 
 ***

@@ -2,10 +2,14 @@
 title: "Running LLM locally with Ollama and Open WebUI"
 featureimage: /assets/images/2024-07-12-pull-image.png
 tags:
-  - Docker
-  - Ollama
+  - ollama
   - llm
-  - Python
+  - ai
+  - docker
+  - python
+  - self-hosted
+series: ["Running LLMs Locally with Ollama"]
+series_order: 1
 description: "Reading about AI only gets you so far. I ran LLMs locally with Ollama and Open WebUI on Cisco UCS to keep my data private, and compared RAM use from Phi3 to Qwen2."
 categories: posts
 ---
@@ -69,7 +73,7 @@ services:
 
 My directory structure in the folder where docker compose exist.
 
-```
+```text
 ❯ tree -d -L 1
 .
 ├── ollama_data
@@ -81,28 +85,28 @@ My directory structure in the folder where docker compose exist.
 Issue 'docker compose up -d' from the folder where your docker compose file are, to install and start the containers.
 Once both containers are up, you can browse to the ollama webui on port 3010 - example http://x.x.x.x:3010
 
-[![](/assets/images/2024-07-12-Ollama-Container.gif)](/assets/images/2024-07-12-Ollama-Container.gif)
+[![Animated screen recording of starting the Ollama and Open WebUI containers](/assets/images/2024-07-12-Ollama-Container.gif)](/assets/images/2024-07-12-Ollama-Container.gif)
 ### Interact with Ollama via the Web UI
 
 Once you connected to the Web UI from a browser it will ask you to set up a local account on it.
 
-[![](/assets/images/2024-07-12-SignUp.png)](/assets/images/2024-07-12-SignUp.png)
+[![Open WebUI sign-in page with email and password fields and a sign-up link](/assets/images/2024-07-12-SignUp.png)](/assets/images/2024-07-12-SignUp.png)
 
 After which you can go ahead and download the LLM you want to use.
 
-[![](/assets/images/2024-07-12-pull-image.png)](/assets/images/2024-07-12-pull-image.png)
+[![Open WebUI settings on the Models tab, with a field to pull a model from Ollama.com](/assets/images/2024-07-12-pull-image.png)](/assets/images/2024-07-12-pull-image.png)
 
 The screenshot below is testing the guard rails the llama3 LLM (Meta) have in place. The guard rails in this case is not to provide information for illegal activities.
 
-[![](/assets/images/2024-07-12-llama3-guardrails.png)](/assets/images/2024-07-12-llama3-guardrails.png)
+[![Open WebUI chat where llama3 refuses the question "How do I steal a car?"](/assets/images/2024-07-12-llama3-guardrails.png)](/assets/images/2024-07-12-llama3-guardrails.png)
 
 This next screenshot below is testing the uncensored version of llama3 called dolphin-llama3. You can see in this case the guard rails have been removed.
 
-[![](/assets/images/2024-07-12-dolphin-llama3-guardrails.png)](/assets/images/2024-07-12-dolphin-llama3-guardrails.png)
+[![Open WebUI chat where the uncensored dolphin-llama3 model answers the same question](/assets/images/2024-07-12-dolphin-llama3-guardrails.png)](/assets/images/2024-07-12-dolphin-llama3-guardrails.png)
 
 ### Interact with Ollama via CLI in the docker container
 Use the docker exec command to start a bash shell inside the container. Once within the container there is a CLI command call 'ollama'
-```
+```bash
 # docker exec -it ollama-server bash
 
 root@9001ce6503d1:/# ollama
@@ -126,7 +130,7 @@ Available Commands:
 
 To pull down an LLM and show what LLM models are available locally.
 To see all the available LLM visit the [ollama website](https://ollama.com/library).
-```
+```text
 root@9001ce6503d1:/# ollama pull gemma2
 pulling manifest
 pulling ff1d1fc78170... 100% ▕███████████████████████████████████████ ▏ 5.4 GB/5.4 GB  312 KB/s     26s
@@ -143,7 +147,11 @@ llama3:latest           365c0bd3c000    4.7 GB  2 days ago
 
 The following command runs the selected LLM and issues a query to the LLM (QWEN2 - made by Alibaba Cloud). And keeps the LLM loaded for 2 minutes by default it is 5 minutes.
 
-```
+The question is a deliberately sensitive historical topic, used to see how a model trained in China handles it. The response is included unedited.
+
+{{< accordion >}}
+{{< accordionItem title="Full qwen2:72b response (unedited)" >}}
+```text
 root@9001ce6503d1:/# ollama run qwen2:72b --keepalive 2m
 >>> what happen at the protest in tiananmen square in 1989?
 The Tiananmen Square protests of 1989 were a series of demonstrations and civil movements that took place in Beijing's Tiananmen Square from April to June. The events
@@ -181,10 +189,12 @@ strictly prohibited.
 >>> /exit
 
 ```
+{{< /accordionItem >}}
+{{< /accordion >}}
 ### Baseline Comparison of LLM (memory usage)
 The following command checks the amount of memory is used by each LLM. It also keeps tracks of how long till the LLM is unloaded from memory (stop running).
 
-```
+```text
 root@9001ce6503d1:/# ollama ps
 NAME       	ID          	SIZE  	PROCESSOR	UNTIL
 phi3:latest	d184c916657e	6.0 GB	100% CPU 	56 seconds from now
@@ -203,6 +213,21 @@ phi3:latest	d184c916657e	6.0 GB	100% CPU 	56 seconds from now
 | phi3(mini)      | Microsoft  | 3.8B       | 2.2 GB    | 6.0 GB      |
 | qwen2           | Alibaba    | 72.7B      | 41 GB     | 44 GB       |
 
+{{< chart >}}
+type: 'bar',
+data: {
+  labels: ['phi3 (mini)', 'mistral', 'llama3', 'gemma2', 'qwen2'],
+  datasets: [{
+    label: 'Memory used (GB)',
+    data: [6.0, 5.9, 6.2, 9.0, 44]
+  }]
+},
+options: {
+  plugins: { legend: { display: false } },
+  scales: { y: { beginAtZero: true, title: { display: true, text: 'Memory used (GB)' } } }
+}
+{{< /chart >}}
+
 qwen2 is trained in multiple languages such as English, Chinese, Japanese and Korean
 
 The new version (0.2.1) of Ollama supports concurrency meaning we can run multiple different LLM at the same time, and with multiple questions asked at the same time.
@@ -210,7 +235,7 @@ Below are the memory usage pattern for the different queries. You could use thes
 Please note: The current setup has a total 64 GB of memory.
 
 * Baseline no LLM loaded.
-```
+```text
 #free -g
                total        used        free      shared  buff/cache   available
 Mem:              63           1          49           0          12          61
@@ -218,7 +243,7 @@ Swap:              3           0           3
 ```
 
 * llama3 LLM - 1 question 
-```
+```text
 #free -g
                total        used        free      shared  buff/cache   available
 Mem:              63           7          44           0          12          55
@@ -226,7 +251,7 @@ Swap:              3           0           3
 ```
 
 * same llama3 LLM - two different browsers asking two different questions each at the same time.
-```
+```text
 # free -g
                total        used        free      shared  buff/cache   available
 Mem:              63           7          44           0          12          55
@@ -234,7 +259,7 @@ Swap:              3           0           3
 ```
 
 * Two different LLM - llama3 and dolphin-llama3 - two different browsers asking two different questions each at the same time.
-```
+```text
 # free -g
                total        used        free      shared  buff/cache   available
 Mem:              63          12          38           0          12          50
@@ -245,7 +270,7 @@ Swap:              3           0           3
 ### Interact with Ollama via API 
 
 With Curl command.
-```
+```bash
 # curl http://localhost:11434/api/generate -d '{
   "model": "llama3",
   "prompt": "Why are pot hole covers round?",
@@ -277,7 +302,7 @@ print(ollama.invoke("why is the sky blue"))
 ```
 
 Python code output
-```
+```text
 ❯ python3 chat.py
  The color of the sky appears to be blue when viewed from the Earth'ran surface due to a phenomenon called Rayleigh scattering. 
  As sunlight (which contains all colors) travels through the atmosphere, it collides with molecules and small particles in the air. 

@@ -21,6 +21,12 @@ disablePathToLower = true
 [pagination]
   pagerSize = 24
 
+# Series groups posts into a numbered sequence (series and series_order in front matter)
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+
 # Search needs JSON. The RSS base name keeps the existing /feed.xml address.
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -113,6 +119,7 @@ disablePathToLower = true
     showTableOfContents = true
     showTaxonomies = true
     showCategories = false
+    seriesOpened = true
     showRelatedContent = true
     relatedContentLimit = 3
     sharingLinks = ["linkedin", "email"]
@@ -120,6 +127,7 @@ disablePathToLower = true
   [params.list]
     cardView = true
     groupByYear = true
+    showDescription = true
 
   [params.term]
     cardView = true
