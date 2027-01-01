@@ -1,6 +1,9 @@
 ---
-title: "Peter Nhan's Blog"
-description: "My Playground - a blog where I document all the things that I am exploring, and learning. So that I can share with a larger audience."
+title: "My Playground"
+description: "Notes from my playground: network automation, infrastructure as code and AI tooling, written up so you can skip the trial and error."
 ---
-Welcome to my playground. The following posts are things I have been playing with.
-Hopefully it helps you.
+Welcome to my playground. I'm Peter, and this is where I tinker with network automation,
+infrastructure as code and local AI, then write up what worked (and what didn't).
+
+Every post is a hands-on walkthrough you can follow along with. If one saves you an
+afternoon of head-scratching, it has done its job.

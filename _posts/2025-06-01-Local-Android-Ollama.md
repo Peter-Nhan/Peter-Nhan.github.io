@@ -7,7 +7,7 @@ tags:
   - llm
   - Ollama app
   - samsung
-description: This is just the beginning. As mobile hardware continues to advance, and as open-source projects like Ollama mature and optimize for mobile architectures, the idea of having powerful, locally-run AI models in our pockets will become increasingly commonplace.
+description: "Your spare Android phone can run an AI model with no cloud, no subscription and no data leaving the device. Here's how to run Ollama on it, and what to expect from performance and battery."
 categories: posts
 ---
 

@@ -7,7 +7,7 @@ tags:
   - Webhook
   - Docker
   - slim
-description: We will dockerise the Python Flask Webhook Receiver, and look at the different requirements when thinking about building the container for your app.
+description: "A webhook receiver that only runs on your laptop isn't much use. Package the Flask app into a small Docker image that is easy to rebuild whenever you change the code."
 categories: posts
 ---
 We will now dockerise the Python Flask Webhook Receiver, that we built over the last two posts.

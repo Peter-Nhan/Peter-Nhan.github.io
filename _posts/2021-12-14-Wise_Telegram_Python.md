@@ -7,7 +7,7 @@ tags:
   - TransferWise
   - Telegram
   - bot
-description: Automate Transferwise currency check with Python and Telegram.
+description: "Wise won't let you set a target exchange rate, so I got Python and Telegram to do the watching. Get an alert when AUD to USD hits your number, then convert at the right moment."
 categories: posts
 ---
 I have been using Wise or Transferwise (old name) for a while now. For those who do not know, Wise allows you to do currency exchange and transfer money around the world at a low cost. I am not sponsored by them, happy to be ... hint hint.. :-)

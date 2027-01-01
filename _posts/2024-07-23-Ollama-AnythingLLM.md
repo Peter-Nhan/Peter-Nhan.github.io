@@ -6,7 +6,7 @@ tags:
   - Ollama
   - llm
   - anythingllm
-description: Using Ollama with AnythingLLM enhances the capabilities of your local Large Language Models (LLMs) by providing a suite of functionalities that are particularly beneficial for private and sophisticated interactions with documents.
+description: "What if you could chat with your own documents without uploading them to the cloud? Add RAG to a local LLM with Ollama and AnythingLLM, and see how well it answers."
 categories: posts
 ---
 This blog post is to demonstrate how easy and accessible RAG capabilities are when we leverage the strengths of AnythingLLM and Ollama to enable Retrieval-Augmented Generation (RAG) capabilities for various document types.

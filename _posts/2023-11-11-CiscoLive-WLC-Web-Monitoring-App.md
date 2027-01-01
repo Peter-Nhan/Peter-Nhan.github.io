@@ -8,7 +8,7 @@ tags:
   - netmiko
   - Gunicorn
   - NGINX
-description: Exploring the power of Python Flask, we will use Python Flask to act as a monitoring service. Flask route will trigger show commands on the WLC, and the output from the WLC will be parse to Flask. Source Code available on Github.
+description: "Checking a wireless rollout from a laptop doesn't work when you're walking the floor. At Cisco Live Melbourne 2023 I built a Flask app to track AP deployment and WLC health from a phone. Source code on GitHub."
 categories: posts
 ---
 During the recent Cisco Live Melbourne 2023. I was involved in the Cisco NOC (Network Operations) teams. We were tasked to bring our own (bump in) Cisco Networking infrastructure to the MCEC (Melbourne Convention and Exhibition Centre).

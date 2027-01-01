@@ -7,7 +7,7 @@ tags:
   - Flask
   - Curl
   - Webhook
-description: Exploring the power of Python Flask, we will use Python Flask to act as a Webhook Receive and we will test firing webhooks notification at it via curl, python code and Cisco DNAC. Source Code available on Github.
+description: "Ever wondered what actually arrives when Cisco DNA Center fires a webhook? Build a Flask receiver with HTTPS and authentication, then test it with curl, Python and DNAC. Source code on GitHub."
 categories: posts
 ---
 Exploring the power of Python Flask. We will use Flask to act as a Webhook Receive and we will test firing webhooks notification at it via curl, python code and Cisco DNAC. 

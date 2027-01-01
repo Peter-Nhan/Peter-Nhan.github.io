@@ -1,4 +1,4 @@
-# My Personal Blog
+# My Playground
 
 Built with [Hugo](https://gohugo.io/) and the [Blowfish](https://blowfish.page/) theme.
 

@@ -6,7 +6,7 @@ tags:
   - Curl
   - Webhook
   - bootstrap
-description: We build on top of the Python Flask Webhook Receiver. Add a WebUI to view the log. Most of the HTML code would be bootstrapped. And we will talk about flask and Jinja2 relationship
+description: "Reading raw webhook JSON in a log file gets old fast. Add a Bootstrap web page to the Flask receiver so you can watch notifications arrive and download them with one click."
 categories: posts
 ---
 Taking the Python Flask Webhook Receiver to the next level, but still exploring the power of Flask. We are using Flask to display the content of the json file, which we used to store all the webhook we received. We will use and discuss a technique of building HTML called Bootstrap.

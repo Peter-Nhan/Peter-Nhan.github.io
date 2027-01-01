@@ -6,7 +6,7 @@ tags:
   - Ollama
   - llm
   - Python
-description: To truly understand the hype behind AI, I needed to get my hands dirty and not just read or watch endless video about the topic. Here is a blog write up on running Local LLM with Ollama with Cisco UCS Compute.
+description: "Reading about AI only gets you so far. I ran LLMs locally with Ollama and Open WebUI on Cisco UCS to keep my data private, and compared RAM use from Phi3 to Qwen2."
 categories: posts
 ---
 One of the perks of my job is having access to hardware and software with which I can play and experiment. To truly understand the hype behind AI, I needed to get my hands dirty, not just read or watch endless videos on the topic.

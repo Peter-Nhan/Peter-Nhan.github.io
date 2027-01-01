@@ -74,7 +74,7 @@ disablePathToLower = true
   weight = 10
 
 [params]
-  description = "An Automation and Orchestration Journey"
+  description = "An Automation, Orchestration and AI Journey"
   logo = "/assets/images/space-invaders.png"
   dateFormat = "January 2, 2006"
   copyright = "&copy; { year } Peter Nhan. All views expressed in this personal blog are my own and do not represent the views of my employer."
@@ -90,8 +90,8 @@ disablePathToLower = true
   [params.author]
     name = "Peter Nhan"
     image = "/assets/images/space-invaders.png"
-    headline = "An Automation and Orchestration Journey"
-    bio = "Constantly exploring, learning and sharing"
+    headline = "An Automation, Orchestration and AI Journey"
+    bio = "Network automation, infrastructure as code and AI experiments, from Sydney."
     links = [
       { email = "mailto:nhan.peter@gmail.com" },
       { linkedin = "https://www.linkedin.com/in/peter-nhan/" },

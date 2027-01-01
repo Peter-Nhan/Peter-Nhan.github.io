@@ -8,7 +8,7 @@ tags:
   - Obsidian
   - Compose
   - backup
-description: I started to use Obsidian as an PKM (Personal Knowledge Management) - needed a way to sync data across multiple platform - Android, Apple Mac and Linux. Rather not keep my private obsidian notes in the cloud storage - like box, google drive etc..
+description: "Want your Obsidian notes on every device without handing them to a cloud provider? Sync one vault across Android, Mac and Linux with Syncthing, with simple file versioning to undo mistakes."
 categories: posts
 ---
 I recently stumbled across a book called "Building a second brain" by Tiago Forte. The book talks about the use of PKM (Personal Knowledge management) as a Second Brain to manage the knowledge and facts that we have acquired through our lives. This frees up the biological brain to be more creative and be more present.
